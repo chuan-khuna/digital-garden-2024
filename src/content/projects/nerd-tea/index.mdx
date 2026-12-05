@@ -1,0 +1,63 @@
+---
+title: Nerd Tea
+description: 'A blog about Japanese tea: a diary of what I drink, and a reference of the cultivars and teas behind it, priced per gram.'
+url: https://tea.altrf.dev/
+github: https://github.com/chuan-khuna/nerd-tea
+order: 3
+date: '2026-09-01'
+updated: '2026-12-05'
+tags: [website]
+stack: [astro, tailwind, mdx, elkjs, cloudflare workers]
+llmAssisted: true
+---
+
+## What it is
+
+A blog about Japanese tea, in two halves. The **diary** is reviews: one
+drinking occasion each, a particular bowl on a particular day, written up with
+its photographs. The **reference** is the cultivars and teas behind them: 83
+cultivars with their lineage, and 54 teas from 6 brands.
+
+The two halves link up. A review names its tea when the cup was identifiable,
+and a tea names the cultivars it is grown from, so you can follow a bowl back
+to the plant.
+
+## The teas
+
+The tea index lists every tea with its brand, type, taste notes and price.
+Search by name or brand, or filter by taste note or cultivar; each filter shows
+how many teas have it.
+
+![The Teas index: a search box, taste note and cultivar filters with counts, and tea cards from Furukawa Seicha, imported by MTCH, each with its tin, type, price per gram and taste notes](./teas.png)
+
+- **Price per gram.** A tea is priced by every tin it is sold in, and each tin
+  shows its price per gram, so a 20 g tin and a 40 g tin compare directly. The
+  figure is worked out from the price, never typed in beside it.
+- **Importer.** When a tea reaches Thailand through an importer, the card shows
+  it beside the brand: _Furukawa Seicha (MTCH)_.
+- **Taste notes** come from a closed list of twenty-five, shared by teas and
+  reviews, so `grassy` on a tea and `grassy` in a review mean the same thing
+  and filter together.
+
+## The cultivars
+
+Each cultivar has a page with its parentage, the types of tea it is grown for
+and the teas made from it. Its lineage is drawn as a map, laid out with
+[elkjs](https://github.com/kieler/elkjs). A cultivar can have two parents, one
+or none, so the map is a graph, not a tree. A parent with no record of its own
+(a landrace stand or a numbered breeding line) is named on the map but not
+linked.
+
+The focus is matcha, but the scope is all Japanese tea: most of the 83
+cultivars are grown for sencha, gyokuro or black tea, not matcha.
+
+## How it is built
+
+- **Astro 7, fully static.** No database, API or server: every cultivar, tea
+  and review is an MDX file, and its path is its URL.
+- **Checked at build time.** Zod schemas stop the build on a tea that names a
+  cultivar that does not exist, a taste note outside the list, or a photograph
+  that is missing, so a broken link never reaches the site.
+- **Tailwind CSS 4** with two themes: washi (light) and sumi (dark).
+- **Cloudflare Workers, static assets only.** No adapter and no Worker script:
+  Cloudflare serves the built files as they are.
