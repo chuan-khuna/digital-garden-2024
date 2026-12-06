@@ -131,8 +131,8 @@ const themeButtonCss = 'h-4 w-4 hidden'
     }
   }
 
-  // Handle theme toggle click
-  function handleThemeToggle() {
+  // Switch to the next theme in rotation
+  function switchToNextTheme() {
     try {
       const currentTheme = getStoredTheme()
       const nextTheme = getNextTheme(currentTheme)
@@ -146,6 +146,63 @@ const themeButtonCss = 'h-4 w-4 hidden'
     }
   }
 
+  const REVEAL_CLASS = 'theme-reveal'
+  let activeReveal = null
+
+  // Reveal the new theme in a circle that grows from the toggle button.
+  // Falls back to an instant switch without View Transitions or with reduced motion.
+  function handleThemeToggle(event) {
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+    if (!document.startViewTransition || reduceMotion) {
+      switchToNextTheme()
+      return
+    }
+
+    // Centre on the button, not the pointer, so keyboard activation works too
+    const rect = event.currentTarget.getBoundingClientRect()
+    const x = rect.left + rect.width / 2
+    const y = rect.top + rect.height / 2
+    const radius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y),
+    )
+
+    const root = document.documentElement
+    root.classList.add(REVEAL_CLASS)
+    const transition = document.startViewTransition(switchToNextTheme)
+    activeReveal = transition
+
+    transition.ready
+      .then(() => {
+        root.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${radius}px at ${x}px ${y}px)`,
+            ],
+          },
+          {
+            duration: 500,
+            easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+            pseudoElement: '::view-transition-new(root)',
+          },
+        )
+      })
+      .catch(() => {
+        // Skipped by a newer click; the theme is still applied
+      })
+
+    const cleanUp = () => {
+      if (activeReveal === transition) {
+        root.classList.remove(REVEAL_CLASS)
+        activeReveal = null
+      }
+    }
+    transition.finished.then(cleanUp, cleanUp)
+  }
+
   // Initialize theme immediately
   initializeTheme()
 
@@ -155,3 +212,12 @@ const themeButtonCss = 'h-4 w-4 hidden'
     toggleButton.addEventListener('click', handleThemeToggle)
   }
 </script>
+
+<style is:global>
+  /* Theme switch: replace the default cross-fade with the circle reveal driven from the script */
+  html.theme-reveal::view-transition-old(root),
+  html.theme-reveal::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+</style>

@@ -23,6 +23,8 @@ src/components/ThemeToggle.astro  ← sets data-color-preset on <html>, persists
 
 `globals.css` is imported by all three layout files: `BaseLayout.astro`, `BaseLayoutPrint.astro`, `PostLayout.astro`.
 
+**Switch animation.** A click on the toggle reveals the new theme in a circle that grows from the button. `ThemeToggle.astro` runs the switch inside `document.startViewTransition()` and animates `clip-path` on `::view-transition-new(root)`; a global style, scoped to the `theme-reveal` class on `<html>` while the switch runs, turns off the default cross-fade. Without View Transitions support, or with `prefers-reduced-motion: reduce`, the theme switches instantly. New themes need nothing extra for this.
+
 ---
 
 ## Step 1 — Create the CSS preset file
