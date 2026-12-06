@@ -17,10 +17,8 @@ export const portfolio = {
   interests: [
     'Data Visualisation',
     'Functional Programming',
-    'Monad',
-    'Haskell, Elixir',
-    'MCP (Model Context Protocol)',
-    'RAG (Retrieval Augmented Generation)',
+    'Agent/Harness Engineering (tau, pydantic ai)',
+    'LLM and RAG',
   ],
   skills: [
     'Python',
