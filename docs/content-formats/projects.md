@@ -68,7 +68,7 @@ llmAssisted: boolean
 
 **`tags` or `stack`?** `tags` say what kind of thing the project is
 (`website`, `tui`, `cli`, `library`, …); `stack` lists what it is built with
-(`astro`, `tailwind`, `python`, `cloudflare pages`, …). Keep tech out of `tags`.
+(`astro`, `tailwind`, `python`, `cloudflare workers`, …). Keep tech out of `tags`.
 
 `url` and `github` are both optional. Leave both out for a private project:
 its card and page then show no link (don't link a private repo, it gives
@@ -113,7 +113,7 @@ featured: true
 order: 1
 date: '2025-01-01'
 tags: [website]
-stack: [astro, tailwind, cloudflare pages]
+stack: [astro, tailwind, cloudflare workers]
 stage: seedling
 ---
 
