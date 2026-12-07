@@ -40,8 +40,7 @@ bunx wrangler dev # preview the built worker locally in workerd
 Install the agent skills and plugins with [mise](https://mise.jdx.dev). The Claude Code plugins install at project scope, in `.claude/settings.json`:
 
 ```bash
-mise run setup-agent-tools  # mattpocock-skills plugin (claude-plugins-official marketplace) + 9arm skills
-mise run plugins            # local writing-tools plugin (garden-local marketplace in .claude-dev/)
+mise run setup-agent-tools  # mattpocock-skills plugin + 9arm skills + local writing-tools plugin (.claude-dev/)
 ```
 
 Start a new Claude Code session afterwards so the plugins load.

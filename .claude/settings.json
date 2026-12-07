@@ -1,8 +1,15 @@
 {
   "enabledPlugins": {
+    "mattpocock-skills@claude-plugins-official": true,
     "writing-tools@garden-local": true
   },
   "extraKnownMarketplaces": {
+    "claude-plugins-official": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official"
+      }
+    },
     "garden-local": {
       "source": {
         "source": "directory",
