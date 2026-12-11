@@ -1,132 +1,215 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
-import { site } from '@/data/site.config'
 import { pageOgImage } from '@/lib/og-image'
 
-import SectionBlock from '@/components/resume/SectionBlock.astro'
-import UnorderedList from '@/components/resume/UnorderedList.astro'
-
 const ogImageUrl = await pageOgImage('uses')
+
+// One card per group. A group lists entries; an entry has an optional label
+// (CPU, Keyboards, …) on the left and one or more items on the right. An item
+// may carry a short detail (switches, resolution, rubbers) on a small line under it.
+// Notes follow the list.
+interface Item {
+  name: string
+  detail?: string
+}
+interface Entry {
+  label?: string
+  items: Item[]
+}
+interface Group {
+  title: string
+  entries: Entry[]
+  notes?: string[]
+}
+
+const one = (label: string, name: string, detail?: string): Entry => ({
+  label,
+  items: [{ name, detail }],
+})
+
+// Cards flow down CSS columns (one, two, then three), in this order.
+const groups: Group[] = [
+  {
+    title: 'PC',
+    entries: [
+      one('CPU', 'AMD Ryzen 5 9600X'),
+      one('Motherboard', 'Asus TUF Gaming B850M-PLUS WIFI'),
+      one('GPU', 'Asus TUF RTX 4070 Super 12GB'),
+      one('RAM', 'G.SKILL Trident Z5 Neo RGB', '16GB×2, 5600, AMD EXPO'),
+      one('Case', 'NZXT H400i'),
+      one('PSU', 'Asus TUF 850W Gold'),
+      {
+        label: 'SSDs',
+        items: [
+          { name: 'WD Black SN770 1TB' },
+          { name: 'WD Black SN850X 1TB' },
+        ],
+      },
+      one('Cooler', 'MSI MAG CORELIQUID A13 240'),
+      one('Monitor', 'Dell UltraSharp 34” U3421WE', '3440×1440, 21:9'),
+    ],
+  },
+  {
+    title: 'Tech',
+    entries: [
+      one('Laptop', 'MacBook Pro 14” (2021)', 'M1 Pro, 32GB, 1TB'),
+      one('Phone', 'iPhone 13 Pro 256GB'),
+      one('Tablet', 'iPad Pro 11” M1 (2021) 256GB'),
+      one('Watch', 'Withings Steel HR Sport'),
+    ],
+  },
+  {
+    title: 'Peripherals',
+    entries: [
+      {
+        label: 'Keyboards',
+        items: [
+          { name: 'Evoworks Evo 80', detail: 'Gateron Melodic' },
+          { name: 'ZSA Moonlander Mk1', detail: 'Kailh Box White' },
+          { name: 'NuPhy Air75 V2', detail: 'Wisteria' },
+          { name: 'Feker Alice 75' },
+        ],
+      },
+      {
+        label: 'Mice',
+        items: [
+          { name: 'SteelSeries Prime' },
+          { name: 'Zowie EC3-CW' },
+          { name: 'Zowie U2' },
+          { name: 'Logitech MX Master 4' },
+          { name: 'SteelSeries Rival 700/710', detail: 'retired' },
+        ],
+      },
+      one('Mousepad', 'Artisan Key-83', 'XL, Mid, Black'),
+      one('Headset', 'SteelSeries Arctis Nova Pro'),
+    ],
+  },
+  {
+    title: 'Software',
+    entries: [
+      one('Editor', 'Zed'),
+      one('Browser', 'Helium'),
+      one('Notes', 'Obsidian, Tana'),
+      one('Dev tools', 'uv, mise, just'),
+      one('Coding agent', 'Claude'),
+    ],
+    notes: [
+      'I have tried many note-taking apps and still cannot decide which one to keep for the long term.',
+    ],
+  },
+  {
+    title: 'Gadgets',
+    entries: [
+      {
+        items: [
+          { name: 'Able Carry Daily Plus' },
+          { name: 'NIID R1' },
+          { name: 'NIID Cache' },
+        ],
+      },
+    ],
+  },
+  {
+    title: 'Table tennis',
+    entries: [
+      {
+        label: 'Rackets',
+        items: [
+          {
+            name: 'Lin Gaoyuan ALC',
+            detail: 'Tenergy 05 Hard 2.1 FH, Dignics 05 2.1 BH',
+          },
+          {
+            name: 'Timo Boll ALC',
+            detail: 'Dignics 05 2.1 FH, Yasaka Rakza 7 BH',
+          },
+          { name: 'Viscaria ALC', detail: 'Zyre-03 2.7 FH, Dignics 05 2.1 BH' },
+        ],
+      },
+    ],
+    notes: [
+      'My favourite blade combination is ALC + Koto from Butterfly. I prefer rubbers of 40–43 degrees on the Butterfly hardness scale.',
+      'The ideal blade for me is made of Kiso Hinoki, but I have never tried one.',
+    ],
+  },
+  {
+    title: 'Favourites',
+    entries: [
+      one(
+        'Tea',
+        'Twinings Earl Grey UK blend',
+        'e.g. London Strand, Signature with Lavender',
+      ),
+      one(
+        'Coffee',
+        'Graph Coffee Lunch, Sias Ethiopia Gelena Geisha, Roast Lab BKK Whiskey Blend',
+      ),
+      one('Games', 'Dark Souls III, Sekiro'),
+    ],
+    notes: [
+      'I have not developed a coffee-tasting skill yet; those are just the blends I usually drink.',
+    ],
+  },
+]
 ---
 
-<BaseLayout title={site.displayName} description="" ogImage={ogImageUrl}>
-  <div class="font-sans">
-    <div
-      class="mx-auto grid max-w-[800px] grid-cols-1 gap-2 p-2 md:grid-cols-2"
-    >
-      <div class="block space-y-2" name="detail-left">
-        <SectionBlock title="">
-          PC
-          <UnorderedList
-            ulClass="text-sm"
-            items={[
-              'AMD Ryzen 5 9600X',
-              'Asus TUF Gaming B850M-PLUS WIFI',
-              'Asus TUF RTX 4070 Super 12GB',
-              'G.SKILL Trident Z5 Neo RGB 16GBx2 5600 (AMD Expo)',
-              'NZXT H400i',
-              'Asus TUF 850w Gold',
-              'WD BLACK SN770 1 TB',
-              'WD BLACK SN850x 1 TB',
-              'MSI MAG CORELIQUID A13 240',
-              'Dell UltraSharp 34” U3421WE 3440x1440 21:9',
-            ]}
-          />
-        </SectionBlock>
-        <SectionBlock title="">
-          Peripherals
-          <UnorderedList
-            ulClass="text-sm"
-            items={[
-              'Evoworks Evo 80 w/ Gateron Melodic switch',
-              'ZSA Moonlander mk1 w/ Kailh Box White',
-              'Nuphy Air 75 v2 - Wisteria switch',
-              'Feker Alice 75',
-              'Steelseries Prime',
-              'Zowie EC3-CW',
-              'Zowie U2',
-              'Artisan Key-83 XL, Mid, Black',
-              'Logitech MX Master 4',
-              'Steelseries Arctis Nova Pro',
-              'Steelseries Rival 700/710 (retired)',
-            ]}
-          />
-        </SectionBlock>
-        <SectionBlock title="">
-          Miscellanous/Favourite
-          <UnorderedList
-            ulClass="text-sm"
-            items={[
-              'Tea: Twinings Earl Grey UK blend (eg London Strand, Signature w/ Lavender)',
-              'Coffee: I have not developed a coffee-tasting skill yet. List of blends I usually drink: Graph Coffee Lunch, Sias Ethiopia Gelena Geisha, Roast Lab BKK Whiskey Blend',
-              'Game: Dark Souls III, Sekiro',
-            ]}
-          />
-        </SectionBlock>
-      </div>
-      <div class="block space-y-2" name="detail-right">
-        <SectionBlock title="">
-          Laptop
-          <UnorderedList
-            ulClass="text-sm"
-            items={['MacBook Pro 14" 2021 M1 Pro/32GB/1TB']}
-          />
-        </SectionBlock>
-        <SectionBlock title="">
-          Tech
-          <UnorderedList
-            ulClass="text-sm"
-            items={[
-              'iPhone 13 Pro 256GB',
-              'iPad Pro M1 2021 11" 256GB',
-              'Withings Steel HR Sport',
-            ]}
-          />
-        </SectionBlock>
-        <SectionBlock title="">
-          Software
-          <UnorderedList
-            ulClass="text-sm"
-            items={[
-              'IDE: Zed',
-              'Browser: Helium',
-              'Note-taking apps: Obsidian, Tana',
-              'Dev tools: uv, mise, just',
-              'Coding agent: Claude',
-            ]}
-          />
-          <p class="text-sm">
-            I tried many note-taking apps but still cannot decide which app for
-            long-term use.
-          </p>
-        </SectionBlock>
-        <SectionBlock title="">
-          Gadget
-          <UnorderedList
-            ulClass="text-sm"
-            items={['Able Carry Daily Plus', 'NIID R1', 'NIID Cache']}
-          />
-        </SectionBlock>
-        <SectionBlock title="">
-          Table Tennis
-          <UnorderedList
-            ulClass="text-sm"
-            items={[
-              'Lin Gaoyuan ALC with Tenergy 05 Hard 2.1 FH, Dignics 05 2.1 BH',
-              'Timo Boll ALC with Dignics 05 2.1 FH, Yasaka Rakza 7 BH',
-              'Viscaria ALC with Zyre-03 2.7 FH, Dignics 05 2.1 BH',
-            ]}
-          />
-          <p class="text-sm">
-            My favourite blade combination is ALC + Koto from Butterfly. The
-            hardness of rubbers I prefer is 40-43 degrees on Butterfly scale.
-          </p>
-          <p class="text-sm">
-            The ideal blade for me is made of Kiso Hinoki, but I have never try
-            it.
-          </p>
-        </SectionBlock>
-      </div>
+<BaseLayout
+  title="Uses"
+  description="The hardware, software and other things I use, from my desk PC to my table tennis rackets."
+  ogImage={ogImageUrl}
+>
+  <div class="m-auto w-full max-w-6xl px-2 pb-8 pt-4 sm:px-4 md:px-6 md:pt-6">
+    <h1 class="mb-3 text-2xl font-semibold">Uses</h1>
+    <div class="columns-1 gap-3 md:columns-2 xl:columns-3">
+      {
+        groups.map((group) => {
+          // Labelled groups are a <dl>; a group without labels is a plain list.
+          const labelled = group.entries.every((entry) => entry.label)
+          const List = labelled ? 'dl' : 'ul'
+          const Row = labelled ? 'div' : 'li'
+          const Value = labelled ? 'dd' : 'div'
+          return (
+            <section class="bg-card text-card-foreground border-foreground/12 mb-3 break-inside-avoid rounded-lg border px-5 py-4">
+              <h2 class="m-0 font-serif text-lg font-normal leading-snug">
+                {group.title}
+              </h2>
+              <List class="m-0 mt-2 flex list-none flex-col gap-1.5 p-0 text-[15px] leading-6">
+                {group.entries.map((entry) => (
+                  <Row
+                    class:list={[
+                      'grid gap-x-3',
+                      labelled && 'grid-cols-[5.5rem_1fr]',
+                    ]}
+                  >
+                    {labelled && (
+                      <dt class="text-foreground/65 text-[13px] leading-6">
+                        {entry.label}
+                      </dt>
+                    )}
+                    <Value class="m-0">
+                      {entry.items.map((item) => (
+                        <span class="block">
+                          {item.name}
+                          {item.detail && (
+                            <span class="text-foreground/65 block text-[13px] leading-5">
+                              {item.detail}
+                            </span>
+                          )}
+                        </span>
+                      ))}
+                    </Value>
+                  </Row>
+                ))}
+              </List>
+              {group.notes?.map((note) => (
+                <p class="text-foreground/75 m-0 mt-2.5 text-sm leading-relaxed">
+                  {note}
+                </p>
+              ))}
+            </section>
+          )
+        })
+      }
     </div>
   </div>
 </BaseLayout>
