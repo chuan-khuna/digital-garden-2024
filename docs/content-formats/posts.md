@@ -136,6 +136,27 @@ can hold GPS coordinates.
 
 ---
 
+## Highlights
+
+Draw attention to a phrase with the `Highlight` component (MDX only). It uses
+[Rough Notation](https://roughnotation.com) to draw a hand-made mark over the
+text when the text scrolls into view. The mark uses the accent colour of the
+colour preset. With reduced motion the mark appears at once, without the drawing.
+
+```mdx
+import Highlight from '@/components/Highlight.astro'
+
+It is <Highlight>high in umami and sweet</Highlight>, and <Highlight type="underline">worth it</Highlight>.
+```
+
+`type` (optional, default `highlight`) is a Rough Notation type: `highlight`,
+`underline`, `box`, `circle`, `strike-through`, `crossed-off` or `bracket`.
+`strength` (optional, default 35) is how strong the colour is, in percent of the
+accent colour. `animate` (optional, default `true`) set to `false` shows the mark at
+once, without the drawing. Use it sparingly: a few marks in a post.
+
+---
+
 ## Keyboard shortcuts
 
 Write a key combination with the `Kbd` component (MDX only). Each key renders
