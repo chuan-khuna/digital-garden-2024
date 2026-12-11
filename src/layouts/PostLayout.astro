@@ -67,12 +67,53 @@ const {
     -webkit-overflow-scrolling: touch;
   }
 
-  /* Ensure table cells don't break awkwardly */
+  /* Full-width table on larger screens; below that it stays a scrollable block */
+  @media (min-width: 640px) {
+    #prose-content-wrapper table {
+      display: table;
+      width: 100%;
+    }
+  }
+
+  #prose-content-wrapper table {
+    border-collapse: collapse;
+    font-size: 0.925em;
+  }
+
+  /* Header: bold accent text over a solid rule, no dashed line */
+  #prose-content-wrapper thead {
+    border-bottom: 1px solid color-mix(in oklch, var(--foreground) 35%, transparent);
+  }
+
+  #prose-content-wrapper th {
+    color: var(--color-accent-2);
+    font-weight: 600;
+    text-align: start;
+  }
+
+  /* Cells: even padding and a faint rule between rows */
   #prose-content-wrapper td,
   #prose-content-wrapper th {
+    padding: 0.65rem 1rem;
     vertical-align: top;
     word-wrap: break-word;
-    max-width: 300px;
+  }
+
+  #prose-content-wrapper th:first-child,
+  #prose-content-wrapper td:first-child {
+    padding-inline-start: 0.5rem;
+  }
+
+  #prose-content-wrapper tbody tr {
+    border-bottom: 1px solid color-mix(in oklch, var(--foreground) 12%, transparent);
+  }
+
+  #prose-content-wrapper tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  #prose-content-wrapper tbody tr:hover {
+    background-color: color-mix(in oklch, var(--accent) 8%, transparent);
   }
 
   /* Handle long URLs in links */
