@@ -30,6 +30,7 @@ llmAssistedLevel: assist | generate # optional — omit for no AI label
 
 ### Field notes
 
+- **`updated`** — Shown as "Updated …" on the garden card and in the post header, but only when it differs from `date`; set to the same day, it is hidden.
 - **`stage`** — Evergreen note maturity level. Use `seedling` for new drafts, `budding` for developing ideas, `evergreen` for polished notes.
 - **`aliases`** — Used by the bidirectional link system (`src/utils/bidirectional-link.ts`) to match `[[wiki-links]]` that reference this note by a different name.
 - **`ogStyle`** — Controls the OG image style. `default` is light, `default-dark` is dark, `particle` is animated particles.

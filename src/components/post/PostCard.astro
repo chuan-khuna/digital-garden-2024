@@ -7,72 +7,45 @@ interface Props {
 }
 
 const { article, rootURL = 'posts' } = Astro.props
+const { title, description, date, updated } = article.data
 
-// Format date
-const formatDate = (dateString: string | undefined) => {
-  if (!dateString) return null
-  const date = new Date(dateString)
-  return date.toLocaleDateString('en-UK', {
+const formatDate = (dateString: string) =>
+  new Date(dateString).toLocaleDateString('en-GB', {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
   })
-}
 
-// Use updated date if available, otherwise fall back to date
-const dateToDisplay = article.data.updated || article.data.date
-const formattedDate = formatDate(dateToDisplay)
-const isUpdated = !!article.data.updated
-
-// Get stage icon and color
-const stageConfig = {
-  seedling: { icon: '🌱', label: 'Seedling' },
-  budding: { icon: '🌿', label: 'Budding' },
-  evergreen: { icon: '🌲', label: 'Evergreen' },
-}
-
-const stage = article.data.stage ? stageConfig[article.data.stage] : null
-
-// Determine card type label (hidden in UI)
-const cardType =
-  rootURL === 'notes' ? 'Note' : rootURL === 'posts' ? 'Pattern' : 'Essay'
-
-// Truncate description to 200 characters
-const truncateText = (text: string | undefined, maxLength: number) => {
-  if (!text) return ''
-  if (text.length <= maxLength) return text
-  return text.slice(0, maxLength).trim() + '...'
-}
-
-const truncatedDescription = truncateText(article.data.description, 200)
+// The card shows the latest date; "Updated" only when it differs from the
+// created date (some posts set both to the same day).
+const isUpdated = !!updated && updated !== date
+const shownDate = updated || date
 ---
 
-<a href={`/${rootURL}/${article.id}`}>
-  <article
-    class="group relative flex flex-col gap-3 rounded-lg border border-border bg-card p-6 shadow-sm transition-all duration-200 hover:border-accent hover:shadow-md"
+<a href={`/${rootURL}/${article.id}`} class="link-card flex flex-col gap-3 p-6">
+  <h2
+    class="m-0 text-balance font-serif text-[1.375rem] font-normal leading-snug"
   >
-    <!-- Title -->
-    <text
-      class="text-xl text-card-foreground transition-colors group-hover:text-accent"
-    >
-      <span>{article.data.title}</span>
-    </text>
+    {title}
+  </h2>
 
-    <!-- Description -->
-    {
-      truncatedDescription && (
-        <p class="text-card-foreground/70 line-clamp-3 text-sm">
-          {truncatedDescription}
-        </p>
-      )
-    }
-    <!-- Header with icon and date -->
-    <div class="flex items-center justify-between">
-      {
-        formattedDate && (
-          <time class="text-card-foreground/70 text-xs">{formattedDate}</time>
-        )
-      }
-    </div>
-  </article>
+  {
+    description && (
+      <p class="text-foreground/85 m-0 line-clamp-3 text-base leading-relaxed">
+        {description}
+      </p>
+    )
+  }
+
+  {
+    shownDate && (
+      <time
+        datetime={shownDate}
+        class="text-foreground/70 mt-1 text-[13px] font-medium"
+      >
+        {isUpdated && 'Updated '}
+        {formatDate(shownDate)}
+      </time>
+    )
+  }
 </a>
