@@ -33,7 +33,7 @@ llmAssistedLevel: assist | generate # optional — omit for no AI label
 - **`stage`** — Evergreen note maturity level. Use `seedling` for new drafts, `budding` for developing ideas, `evergreen` for polished notes.
 - **`aliases`** — Used by the bidirectional link system (`src/utils/bidirectional-link.ts`) to match `[[wiki-links]]` that reference this note by a different name.
 - **`ogStyle`** — Controls the OG image style. `default` is light, `default-dark` is dark, `particle` is animated particles.
-- **`llmAssistedLevel`** — Shows an AI label under the title. `assist`: an LLM helped rephrase, paraphrase and summarise my own notes ("Written with AI assistance"). `generate`: an LLM wrote the first draft ("Generated with AI"). Omit the field for no label. Replaces the old boolean `llmAssisted`.
+- **`llmAssistedLevel`** — Shows an AI label under the title. `assist`: an LLM helped rephrase, paraphrase and summarise my own notes ("Written with AI assistance"). `generate`: an LLM summarised the material and I posted it, with no personal opinion of mine ("Summarised by AI"); it is not auto-generated content. Omit the field for no label. Replaces the old boolean `llmAssisted`.
 
 ---
 
