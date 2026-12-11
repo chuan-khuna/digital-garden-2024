@@ -1,0 +1,86 @@
+---
+// Hand-drawn emphasis for MDX, drawn with Rough Notation (roughnotation.com):
+//   <Highlight>High umami and sweet</Highlight>
+//   <Highlight type="underline">worth it</Highlight>
+// The mark is drawn when the text scrolls into view. Pass animate={false} to show
+// it at once instead. With reduced motion it always appears at once.
+interface Props {
+  // Rough Notation annotation type.
+  type?:
+    | 'highlight'
+    | 'underline'
+    | 'box'
+    | 'circle'
+    | 'strike-through'
+    | 'crossed-off'
+    | 'bracket'
+  // How strong the colour is, in percent of the accent colour (0 to 100).
+  strength?: number
+  // Draw the mark with an animation (default), or show it at once.
+  animate?: boolean
+}
+
+const { type = 'highlight', strength = 35, animate = true } = Astro.props
+---
+
+<span
+  class="rn-target"
+  data-rn={type}
+  data-rn-strength={strength}
+  data-rn-animate={animate ? 'true' : 'false'}><slot /></span
+>
+
+<style>
+  .rn-target {
+    /* Rough Notation puts an SVG over the text: keep the text above it. */
+    position: relative;
+  }
+</style>
+
+<script>
+  import { annotate } from 'rough-notation'
+
+  const reduceMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)',
+  ).matches
+
+  // Rough Notation sets its colour as an SVG attribute, which cannot hold
+  // var(). Resolve the theme's accent colour to a plain colour first.
+  function accentColor(strength: number) {
+    const probe = document.createElement('span')
+    probe.style.color = `color-mix(in oklch, var(--accent) ${strength}%, transparent)`
+    probe.style.display = 'none'
+    document.body.append(probe)
+    const color = getComputedStyle(probe).color
+    probe.remove()
+    return color
+  }
+
+  type AnnotationType = Parameters<typeof annotate>[1]['type']
+
+  function show(el: HTMLElement, animate: boolean) {
+    annotate(el, {
+      type: el.dataset.rn as AnnotationType,
+      color: accentColor(Number(el.dataset.rnStrength ?? 35)),
+      animate,
+      multiline: true,
+      iterations: 1,
+    }).show()
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        observer.unobserve(entry.target)
+        show(entry.target as HTMLElement, !reduceMotion)
+      }
+    },
+    { threshold: 0.6 },
+  )
+
+  document.querySelectorAll<HTMLElement>('[data-rn]').forEach((el) => {
+    if (el.dataset.rnAnimate === 'false') show(el, false)
+    else observer.observe(el)
+  })
+</script>

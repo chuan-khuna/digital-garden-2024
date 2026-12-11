@@ -3,10 +3,10 @@
 Both collections (`posts` and `notes`) use the **same schema** (`articleSchema`).
 The only difference is where files live.
 
-| Collection | Source directory |
-|------------|-----------------|
-| `posts` | `src/content/posts/**/*.{md,mdx}` |
-| `notes` | `src/content/notes/**/*.{md,mdx}` |
+| Collection | Source directory                  |
+| ---------- | --------------------------------- |
+| `posts`    | `src/content/posts/**/*.{md,mdx}` |
+| `notes`    | `src/content/notes/**/*.{md,mdx}` |
 
 ---
 
@@ -16,24 +16,25 @@ Defined in: `src/content/collection-definitions/common-fields/_article.ts`
 
 ```yaml
 ---
-title: string                        # required
-description: string                  # optional
-date: string                         # optional — created date, format: YYYY-MM-DD (UK display: DD/MM/YYYY)
-updated: string                      # optional — last updated date, same format
-aliases: [string, ...]               # optional — alternative names for backlink matching
-tags: [string, ...]                  # optional
-stage: seedling | budding | evergreen  # optional
-ogStyle: default | default-dark | particle  # optional, default: 'default'
-llmAssisted: boolean                 # optional, default: false
+title: string # required
+description: string # optional
+date: string # optional — created date, format: YYYY-MM-DD (UK display: DD/MM/YYYY)
+updated: string # optional — last updated date, same format
+aliases: [string, ...] # optional — alternative names for backlink matching
+tags: [string, ...] # optional
+stage: seedling | budding | evergreen # optional
+ogStyle: default | default-dark | particle # optional, default: 'default'
+llmAssistedLevel: assist | generate # optional — omit for no AI label
 ---
 ```
 
 ### Field notes
 
+- **`updated`** — Shown as "Updated …" on the garden card and in the post header, but only when it differs from `date`; set to the same day, it is hidden.
 - **`stage`** — Evergreen note maturity level. Use `seedling` for new drafts, `budding` for developing ideas, `evergreen` for polished notes.
 - **`aliases`** — Used by the bidirectional link system (`src/utils/bidirectional-link.ts`) to match `[[wiki-links]]` that reference this note by a different name.
 - **`ogStyle`** — Controls the OG image style. `default` is light, `default-dark` is dark, `particle` is animated particles.
-- **`llmAssisted`** — Flag to mark notes that were written with AI assistance.
+- **`llmAssistedLevel`** — Shows an AI label under the title. `assist`: an LLM helped rephrase, paraphrase and summarise my own notes ("Written with AI assistance"). `generate`: an LLM summarised the material and I posted it, with no personal opinion of mine ("Summarised by AI"); it is not auto-generated content. Omit the field for no label. Replaces the old boolean `llmAssisted`.
 
 ---
 
@@ -49,7 +50,7 @@ tags: ['haskell', 'functional-programming', 'monads']
 stage: 'budding'
 aliases: ['monad', 'haskell-monad']
 ogStyle: 'default'
-llmAssisted: false
+llmAssistedLevel: 'assist'
 ---
 ```
 
@@ -101,10 +102,66 @@ import Mermaid from '@/components/Mermaid.astro'
 
 ---
 
+## Photo galleries
+
+Show several photos together with the `Gallery` component (MDX only). It shows
+one large photo with its description as plain text under it, a `<` and a `>`
+button on each side, a `01 / 03` counter, and a strip of thumbnails below that
+works like pagination. Click a button or a thumbnail, or press the Left and
+Right arrow keys on a thumbnail, to change the photo. The strip scrolls to keep
+the shown photo in view, and it scrolls sideways when it is wider than the
+page. Click the large photo to see it full size in a modal; click outside the
+photo, press Esc or use the close button to go back. Put the image files next to the post, import each one, and pass them as
+`images`. Astro optimises imported images at build time.
+
+```mdx
+import Gallery from '@/components/Gallery.astro'
+import bowl from './matcha-bowl.jpg'
+import pouch from './matcha-pouch.jpg'
+
+<Gallery
+  title="Matcha"
+  images={[
+    { path: bowl, description: 'A bowl of matcha with a small sweet.' },
+    { path: pouch, description: 'A pouch of MTCH matcha.' },
+  ]}
+/>
+```
+
+`title` (optional) shows above the photo. Each item in `images` has `path` (an
+imported image, or a URL string) and `description` (the alt text, and the
+caption under the photo). The photo shows whole, up to 36rem tall. Without
+JavaScript the first photo shows.
+Resize phone photos first (about 1400 px wide) and strip their metadata, which
+can hold GPS coordinates.
+
+---
+
+## Highlights
+
+Draw attention to a phrase with the `Highlight` component (MDX only). It uses
+[Rough Notation](https://roughnotation.com) to draw a hand-made mark over the
+text when the text scrolls into view. The mark uses the accent colour of the
+colour preset. With reduced motion the mark appears at once, without the drawing.
+
+```mdx
+import Highlight from '@/components/Highlight.astro'
+
+It is <Highlight>high in umami and sweet</Highlight>, and <Highlight type="underline">worth it</Highlight>.
+```
+
+`type` (optional, default `highlight`) is a Rough Notation type: `highlight`,
+`underline`, `box`, `circle`, `strike-through`, `crossed-off` or `bracket`.
+`strength` (optional, default 35) is how strong the colour is, in percent of the
+accent colour. `animate` (optional, default `true`) set to `false` shows the mark at
+once, without the drawing. Use it sparingly: a few marks in a post.
+
+---
+
 ## Keyboard shortcuts
 
 Write a key combination with the `Kbd` component (MDX only). Each key renders
-as a `<kbd>` styled with the theme colours, joined by ` + `.
+as a `<kbd>` styled with the theme colours, joined by `+`.
 
 ```mdx
 import Kbd from '@/components/Kbd.astro'

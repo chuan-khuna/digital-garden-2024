@@ -1,63 +1,105 @@
 ---
 import AISparkleIcon from './AISparkleIcon.astro'
 
+// The header of a post or project page: title (the page's h1), description,
+// a meta line (dates, AI label) and tags. A project page adds
+// its stack and links through the slot.
 const { frontmatter } = Astro.props
+
+const llmLevels = {
+  assist: {
+    label: 'Written with AI assistance',
+    title: 'AI-assisted, not AI-generated',
+    body: 'The ideas, experiences and opinions are mine. I use an LLM to rephrase, paraphrase and summarise my own notes, then I review and edit the result.',
+  },
+  generate: {
+    label: 'Summarised by AI',
+    title: 'AI-summarised, no personal opinion',
+    body: 'An LLM summarised this and I posted it. It is not auto-generated content, and it does not contain my personal opinions.',
+  },
+} as const
+
+const llm = llmLevels[frontmatter.llmAssistedLevel as keyof typeof llmLevels]
+
+const formatDate = (dateString: string) =>
+  new Date(dateString).toLocaleDateString('en-GB', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  })
+
+// Some entries set `updated` to the created date; show it only when it differs.
+const updated =
+  frontmatter.updated && frontmatter.updated !== frontmatter.date
+    ? frontmatter.updated
+    : undefined
+
+// Separator between meta items; hidden on phones, where each item wraps to its own line.
+const sep = 'text-foreground/35 hidden sm:inline'
 ---
 
-<header>
-  <div class="mb-4">
-    <span class="font-serif text-4xl font-bold">
-      {frontmatter.title}
-    </span>
-  </div>
+<header class="not-prose">
+  <h1
+    class="text-foreground m-0 text-balance font-serif text-[2rem] font-normal leading-[1.15] tracking-[-0.01em] sm:text-[2.5rem] lg:text-[2.75rem]"
+  >
+    {frontmatter.title}
+  </h1>
   {
     frontmatter.description && (
-      <div>
-        <p class="text-cactus-text-secondary text-md">
-          {frontmatter.description}
-        </p>
-      </div>
+      <p class="text-foreground/80 m-0 mt-4 max-w-[65ch] text-pretty text-lg leading-relaxed">
+        {frontmatter.description}
+      </p>
     )
   }
   <div
-    class="text-cactus-text-muted my-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm"
+    class="text-foreground/70 mt-5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm"
   >
     {
       frontmatter.date && (
-        <time datetime={frontmatter.date}>
-          {new Date(frontmatter.date).toLocaleDateString('en-UK', {
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric',
-          })}
-        </time>
+        <time datetime={frontmatter.date}>{formatDate(frontmatter.date)}</time>
       )
     }
     {
-      frontmatter.updated && (
+      updated && (
         <>
-          <span class="hidden sm:inline">/</span>
+          <span class={sep} aria-hidden="true">
+            ·
+          </span>
           <span class="w-full sm:w-auto">
-            Updated:{' '}
-            {new Date(frontmatter.updated).toLocaleDateString('en-UK', {
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-            })}
+            Updated <time datetime={updated}>{formatDate(updated)}</time>
           </span>
         </>
       )
     }
     {
-      frontmatter.llmAssisted && (
+      llm && (
         <>
-          <span class="hidden sm:inline">/</span>
+          <span class={sep} aria-hidden="true">
+            ·
+          </span>
           <span
-            class="flex w-full items-center gap-1 sm:w-auto"
-            title="Written with AI assistance."
+            class="focus-visible:outline-accent group relative flex w-full cursor-help items-center gap-1 rounded-[3px] focus-visible:outline-2 focus-visible:outline-offset-2 sm:w-auto"
+            tabindex="0"
+            aria-describedby="llm-assisted-note"
           >
             <AISparkleIcon />
-            Written with AI assistance
+            <span class="decoration-dotted underline-offset-4 group-hover:underline group-focus:underline">
+              {llm.label}
+            </span>
+            <span
+              id="llm-assisted-note"
+              role="tooltip"
+              class="bg-popover text-popover-foreground border-border pointer-events-none invisible absolute left-0 top-full z-10 mt-2 w-80 max-w-[85vw] translate-y-1 rounded-[5px] border p-4 text-[13px] leading-relaxed opacity-0 shadow-lg transition-[opacity,transform,visibility] delay-100 duration-150 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus:visible group-focus:translate-y-0 group-focus:opacity-100 motion-reduce:transition-none"
+            >
+              <span
+                class="bg-popover border-border absolute -top-1 left-5 size-2 rotate-45 border-l border-t"
+                aria-hidden="true"
+              />
+              <span class="text-foreground mb-2 block text-sm font-semibold">
+                {llm.title}
+              </span>
+              <span class="text-foreground/80 block">{llm.body}</span>
+            </span>
           </span>
         </>
       )
@@ -66,7 +108,7 @@ const { frontmatter } = Astro.props
   {
     frontmatter.tags && frontmatter.tags.length > 0 && (
       <ul
-        class="not-prose my-3 flex list-none flex-wrap items-center gap-1.5 p-0"
+        class="mb-0 mt-4 flex list-none flex-wrap items-center gap-1.5 p-0"
         aria-label="Tags"
       >
         {frontmatter.tags.map((tag: string) => (
@@ -81,5 +123,7 @@ const { frontmatter } = Astro.props
     )
   }
   <slot />
-  <hr class="border-foreground my-2 border-dashed opacity-30" />
+  <hr
+    class="border-foreground mb-0 mt-8 border-0 border-t border-dashed opacity-30"
+  />
 </header>

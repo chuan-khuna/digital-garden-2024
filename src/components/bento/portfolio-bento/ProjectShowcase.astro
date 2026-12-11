@@ -18,11 +18,15 @@ const projects = (
     a.data.title.localeCompare(b.data.title),
 )
 
-// The title link stretches over the whole card (after:inset-0), so clicking the
-// card opens the project page; the website and GitHub links sit above it (z-10).
-// Nested <a> elements are invalid HTML, hence this pattern.
+// The title link stretches over the whole card (.stretched-link), so clicking
+// the card opens the project page; the website and GitHub links sit above it
+// (z-10). Nested <a> elements are invalid HTML, hence this pattern.
+// Icon links are 40px tap targets; the icon itself stays 20px.
 const iconLink =
-  'relative z-10 -m-1 rounded p-1 opacity-60 transition hover:scale-110 hover:opacity-100'
+  'group/icon relative z-10 inline-flex size-10 items-center justify-center rounded-md text-foreground/60 transition-colors hover:bg-foreground/[0.06] hover:text-foreground focus-visible:outline-2 focus-visible:outline-accent'
+
+// Card titles sit under the page's h1 on /projects, under the "Projects" h2 on home.
+const CardTitle = all ? 'h2' : 'h3'
 ---
 
 <section class="m-auto w-full max-w-6xl px-2 pb-8 sm:px-4 md:px-6">
@@ -43,27 +47,26 @@ const iconLink =
   >
     {
       projects.map(({ id, data: project }) => (
-        <article class="border-darkslate-100 bg-darkslate-500 hover:border-primary-500 group relative flex flex-col overflow-hidden rounded-lg border shadow-sm transition-colors">
+        <article class="link-card group flex flex-col overflow-hidden">
           {project.cover && (
-            <Image
-              src={project.cover}
-              alt=""
-              widths={[400, 800]}
-              sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-              class="aspect-video w-full border-b object-cover object-top"
-            />
+            <div class="border-foreground/12 overflow-hidden border-b">
+              <Image
+                src={project.cover}
+                alt=""
+                widths={[400, 800]}
+                sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                class="aspect-video w-full object-cover object-top transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]"
+              />
+            </div>
           )}
-          <div class="flex flex-col p-6">
-            <div class="flex items-center gap-2">
-              <h3 class="m-0 font-semibold">
-                <a
-                  href={`/projects/${id}`}
-                  class="after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-current"
-                >
+          <div class="flex flex-1 flex-col p-6">
+            <div class="flex items-start gap-3">
+              <CardTitle class="m-0 text-balance font-serif text-[1.375rem] font-normal leading-snug">
+                <a href={`/projects/${id}`} class="stretched-link">
                   {project.title}
                 </a>
-              </h3>
-              <div class="ml-auto flex items-center gap-3">
+              </CardTitle>
+              <div class="-my-1.5 -mr-2.5 ml-auto flex shrink-0 items-center gap-1">
                 {project.github && (
                   <a
                     href={project.github}
@@ -73,7 +76,7 @@ const iconLink =
                     aria-label={`${project.title} repository on GitHub`}
                     class={iconLink}
                   >
-                    <Github className="size-5" />
+                    <Github className="size-5" aria-hidden="true" />
                   </a>
                 )}
                 {project.url && (
@@ -85,30 +88,44 @@ const iconLink =
                     aria-label={`Visit ${project.title}`}
                     class={iconLink}
                   >
-                    <ArrowUpRight className="size-5" />
+                    <ArrowUpRight
+                      className="size-5 transition-transform duration-150 ease-out group-hover/icon:-translate-y-0.5 group-hover/icon:translate-x-0.5"
+                      aria-hidden="true"
+                    />
                   </a>
                 )}
               </div>
             </div>
-            <p class="m-0 mt-2 text-sm opacity-70">{project.description}</p>
+            <p class="text-foreground/85 m-0 mt-2 text-base leading-relaxed">
+              {project.description}
+            </p>
             {/* /projects only: the kind of work (#tags), then the stack, styled
-                as on the project page. The home showcase stays compact. */}
+                as on the project page, pinned to the card foot so rows line
+                up. The home showcase stays compact. */}
             {all && (project.tags?.length || project.stack?.length) && (
-              <div class="mt-4 flex flex-col gap-2 text-xs">
+              <div class="mt-auto flex flex-col gap-2 pt-5 text-[13px]">
                 {project.tags && project.tags.length > 0 && (
-                  <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label="Tags">
+                  <ul
+                    class="m-0 flex list-none flex-wrap gap-1.5 p-0"
+                    aria-label="Tags"
+                  >
                     {project.tags.map((tag) => (
                       <li class="bg-accent/10 text-foreground/80 rounded-[4px] px-2 py-0.5 font-mono">
-                        <span class="text-accent" aria-hidden="true">#</span>
+                        <span class="text-accent" aria-hidden="true">
+                          #
+                        </span>
                         {tag}
                       </li>
                     ))}
                   </ul>
                 )}
                 {project.stack && project.stack.length > 0 && (
-                  <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label="Built with">
+                  <ul
+                    class="m-0 flex list-none flex-wrap gap-1.5 p-0"
+                    aria-label="Built with"
+                  >
                     {project.stack.map((tool) => (
-                      <li class="text-foreground/70 rounded-[4px] border px-2 py-0.5 font-mono">
+                      <li class="text-foreground/75 border-foreground/15 rounded-[4px] border px-2 py-0.5 font-mono">
                         {tool}
                       </li>
                     ))}

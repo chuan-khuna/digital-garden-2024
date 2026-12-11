@@ -37,11 +37,13 @@ bunx wrangler dev # preview the built worker locally in workerd
 
 ### Agent skills
 
-Install [Matt Pocock's skills](https://github.com/mattpocock/skills) (pinned to `v1.3.1`) into `.agents/skills/`:
+Install the agent skills and plugins with [mise](https://mise.jdx.dev). The Claude Code plugins install at project scope, in `.claude/settings.json`:
 
 ```bash
-npx skills add mattpocock/skills#v1.3.1
+mise run setup-agent-tools  # mattpocock-skills plugin + 9arm skills + local writing-tools plugin (.claude-dev/)
 ```
+
+Start a new Claude Code session afterwards so the plugins load.
 
 ## Project Structure
 

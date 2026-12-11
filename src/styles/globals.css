@@ -202,6 +202,64 @@
   --tw-prose-th-borders: #666;
 }
 
+/*
+  Linked card (garden posts, projects): the card fill, a hairline border and no
+  shadow at rest. While hovered, or while its link has keyboard focus, it lifts
+  2px, its border turns the accent colour and a soft shadow appears; keyboard
+  focus also draws the accent ring. Put it on the <a> that is the card, or on a card whose
+  title link carries .stretched-link.
+*/
+@utility link-card {
+  position: relative;
+  background-color: var(--card);
+  color: var(--card-foreground);
+  border: 1px solid color-mix(in oklch, var(--foreground) 12%, transparent);
+  border-radius: var(--radius);
+  transition:
+    translate 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  @media (hover: hover) {
+    &:hover {
+      translate: 0 -2px;
+      border-color: var(--accent);
+      box-shadow: 0 10px 24px -12px
+        color-mix(in oklch, var(--foreground) 22%, transparent);
+    }
+  }
+
+  &:focus-visible,
+  &:has(.stretched-link:focus-visible) {
+    translate: 0 -2px;
+    border-color: var(--accent);
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &:hover,
+    &:focus-visible,
+    &:has(.stretched-link:focus-visible) {
+      translate: none;
+    }
+  }
+}
+
+/* A link whose hit area covers its nearest positioned ancestor (a .link-card),
+   so a card can hold other links (lifted with relative z-10) without nesting <a>. */
+@utility stretched-link {
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  &:focus-visible {
+    outline: none;
+  }
+}
+
 /* Text selection: a soft tint of the theme accent, readable in light and dark presets */
 ::selection {
   background-color: color-mix(in oklch, var(--accent) 35%, var(--background));

@@ -42,7 +42,7 @@ Used by `posts` and `notes`, and extended by `projects`. Defined in `src/content
   tags?: string[]
   stage?: 'seedling' | 'budding' | 'evergreen'
   ogStyle?: 'default' | 'default-dark' | 'particle'  // default: 'default'
-  llmAssisted?: boolean   // default: false
+  llmAssistedLevel?: 'assist' | 'generate'  // AI label; omit for none
 }
 ```
 

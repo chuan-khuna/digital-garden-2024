@@ -3,16 +3,12 @@ bun = "1.4.4"
 just = "1.59.0"
 node = "26"
 
-[tasks.skills]
-description = "Install the vendored agent skills"
+[tasks.setup-agent-tools]
+description = "Install the agent skills: the mattpocock-skills plugin (claude-plugins-official marketplace), the 9arm skills and the local writing-tools plugin (garden-local marketplace)"
 run = [
-  "bunx skills add mattpocock/skills#v1.3.2",
+  "claude plugin marketplace add anthropics/claude-plugins-official --scope project",
+  "claude plugin install mattpocock-skills@claude-plugins-official --scope project",
   "bunx skills add thananon/9arm-skills",
-]
-
-[tasks.plugins]
-description = "Install the local writing-tools plugin (garden-local marketplace)"
-run = [
   "claude plugin marketplace add ./.claude-dev --scope project",
   "claude plugin install writing-tools@garden-local --scope project",
   "claude plugin update writing-tools@garden-local --scope project",

@@ -1,0 +1,179 @@
+---
+title: '2026 Wrapped'
+description: 'My year in two parts: how my developer tools changed, from GitHub Copilot to Claude Code, and how my New Year resolutions on exercise, perfume and matcha went.'
+date: '2026-12-10'
+tags: []
+stage: 'seedling'
+llmAssistedLevel: 'assist'
+---
+
+import Gallery from '@/components/Gallery.astro'
+import Highlight from '@/components/Highlight.astro'
+import matchaBowl from './matcha-bowl-and-sweet.jpg'
+import matchaPouch from './matcha-mtch-pouch.jpg'
+import matchaTree from './matcha-cafe-christmas-tree.jpg'
+
+My 2026 in two parts: **developer**, the tools I write code with, and **life**, my New Year resolutions: exercise, perfume and matcha.
+
+## Developer
+
+Six things from the developer side of my year: how I write code, Rust without knowing Rust, the tools I found useful, a bug that Claude Code fixed, a friction I could not solve, and a confusion I still have. The rest of my toolbox is on [/uses](/uses).
+
+### How I write code
+
+- **All year: [Zed](https://zed.dev) is my main IDE.** The editor stayed the same while the way I write code changed.
+- **January to April: GitHub Copilot.** It worked as autocomplete: it suggested the next lines and functions, and I wrote the rest.
+- **May: [Claude Code](https://claude.com/claude-code) with [Matt Pocock's skills](https://github.com/mattpocock/skills).**
+  - Claude Code runs in the terminal and does the coding itself. A skill is a set of instructions the agent loads for one type of task.
+  - My loop is four steps: `/grill-with-docs`, `/to-spec`, `/to-tickets`, then implement.
+    1. `/grill-with-docs`: the agent interviews me about the plan against the project's docs.
+    2. `/to-spec`: it writes the result down as a spec, so the plan is a document in the repository.
+    3. `/to-tickets`: it splits the spec into tickets.
+    4. Implement: it builds the feature from the tickets.
+  - The documents are the point. The agent can read the spec and the tickets again at any time, so it can run one long session and finish a whole feature without losing the plan.
+- **November: [Herdr](https://herdr.dev) (gpui) and pstack.**
+  - **Herdr** is how I run several Claude sessions at once.
+  - **Zed** is still my main IDE, but now I use it to read code, not to write it. I plan to learn Neovim next.
+  - **pstack** goes on top of Matt Pocock's skills. I keep the grilling short and write the spec with Matt Pocock's skills, then pstack does the implementing.
+  - pstack's `/swarm` lets me try several ideas for the same task and compare them.
+
+### Rust without knowing Rust
+
+This year I built many projects with a coding agent. The most surprising result is Rust: I do not know the language, and I still built three Rust apps, all rewrites, all started in October and all with a [gpui](https://gpui.rs) interface (the UI framework behind Zed).
+
+- **[POS Rewrite](/projects/pos-rewrite):** the point-of-sale app for my family business, rewritten from Rails to a Rust desktop app.
+- **[Wordle](/projects/wordle):** I refactored my old Wordle code into an interactive article, and added a Rust app to play Wordle with a solver ([source on GitHub](https://github.com/chuan-khuna/wordle)).
+- **[The Bazaar Tracker](https://github.com/chuan-khuna/bazaar-tracker-gpui):** a Windows desktop tracker for [The Bazaar](https://playthebazaar.com/), rewritten with gpui. The tracker is early: Windows only, and only just tried against the real game.
+
+{/* TODO: how you checked work in a language you cannot read (tests, running it, the spec and tickets?), and what surprised you most. */}
+
+### Tools I found useful this year
+
+- **[mise](https://mise.jdx.dev).** I use it for two jobs:
+  - **Tool version control.** One `mise.toml` pins the versions of the tools a project needs.
+  - **Entry point of commands.** I run a project's tasks through mise.
+  - I still use `just` to wrap complex commands. For simple projects, I may drop `just` and use only mise.
+- **[Typst](https://typst.app)**, for my resume. The resume is JSON data typeset with Typst, set up with mise. I wrote it up in [From Ctrl + P to Typst](/posts/typst-resume).
+
+{/* TODO: how you use mise tasks day to day, and the one project where you will try mise without just. */}
+
+### Claude Code fixed my Mac stutter
+
+My Mac is a MacBook Pro with an M1 Pro and 32 GB of memory, and I run the macOS beta channel. On macOS 26 and 27 my Mac stuttered when I opened Mission Control or the Dock. The mouse pointer was the clearest sign: when I dragged it, the cursor effect on screen lagged and then flowed in late.
+
+- **First suspects:** the macOS beta itself, and Karabiner and Logi Options, the apps that sit between the mouse and the system. I tried Open Logi in place of Logi Options.
+- **Likely cause:** Foxit Reader.
+
+Claude Code first read the macOS diagnostic reports. A hang report showed Logi Options+ holding one input event for 1.6 seconds, but the lag stayed after I replaced it with Open Logi. Live checks then found three system daemons, `ecosystemd`, `ecosystemanalyticsd` and `trustd`, busy with work for new processes. The likely source was Foxit's update service, which started at every boot and spawned about four login shells a second. After I uninstalled Foxit and restarted the Mac, the daemons went quiet and the stutter was gone. The full investigation is in [What made my Mac's Dock lag](/posts/mac-dock-lag).
+
+References: [r/MacOS](https://www.reddit.com/r/MacOS/comments/1uxwa1p/os_become_laggy_for_no_reason/), [r/macbook](https://www.reddit.com/r/macbook/comments/1wgkw27/anyone_else_facing_issues_with_macos_27/), [Karabiner-Elements PR #4505](https://github.com/pqrs-org/Karabiner-Elements/pull/4505), [Electron issue #48311](https://github.com/electron/electron/issues/48311).
+
+### Friction: the LLM wiki I could not finish
+
+This year I wanted to build an **[LLM wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)** (aka Zettelkasten, Obsidian vault, second brain, [evergreen notes](https://notes.andymatuschak.org/z5E5QawiXCMbtNtupvxeoEX), [home repo](https://www.aihero.dev/the-home-repo-pattern), etc.). Let's call it an "LLM wiki", for the age of AI. I have tried versions of it since 2020, starting with a Notion second brain, then Roam Research and Obsidian, and agentic coding now gives it a new shape. I still have not made it work.
+
+- **What I want:** a personal wiki kept apart from a work wiki. The work wiki records progress and decisions.
+- **What went wrong:** I split the wiki too finely. Personal, work and investment each wanted their own wiki, and the more I split, the more the structure got in my way.
+
+{/* TODO: what you will try next (one wiki with folders or tags? keep work out of it?), and what stopped you this time besides the split. */}
+
+### Confusion: chasing new technology in the AI world
+
+This one is confusion, and it comes from chasing. AI and its new tools develop faster than I can learn or try them, so I can never catch up, and the more I chase, the more confused I get.
+
+- **Agent skills and development workflow:** I started from _Plan → Implement_, then moved to Matt Pocock's _Grill → Spec → Implement_, then combined **Matt Pocock's skills** with **pstack**. I do not know what other methods will come in the future.
+- **Agent tools:** I started with Claude Code, and now there is a new kind of tool, the "bot" style of agent, such as Hermes, Claude Duet and OpenBot. I keep asking whether I should move to them too. I have not tried a bot agent running on a VPS yet.
+
+{/* TODO: how you decide what to adopt and what to ignore, and whether you have settled on anything. Check the names Hermes, Claude Duet and OpenBot. */}
+
+### Summary
+
+| Area                | What I used                                                                                                                              |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Editor              | [Zed](https://zed.dev)                                                                                                                   |
+| Terminal            | The default terminal, plus [Herdr](https://herdr.dev) (gpui)                                                                                    |
+| Coding agent        | [Claude Code](https://claude.com/claude-code)                                                                                            |
+| Agent skills/plugin | [Matt Pocock's skills](https://github.com/mattpocock/skills), pstack                                                                     |
+| Agent               | Hermes, OpenBot                                                                                                                          |
+| Most used language  | Python                                                                                                                                   |
+| Favourite language  | Still Haskell                                                                                                                            |
+| Frameworks and more | Built together with an agent: Astro, Next.js, Rust with [gpui](https://gpui.rs/), and Rust with [Rune](https://github.com/anomalyco/rune) |
+
+## Life
+
+### Perfume
+
+I tried a lot of perfumes from Butterfly Thai Perfume, a perfume brand from Thailand. This is my ranking, and perfumes on the same row are tied.
+
+| Rank | Perfume                                     |
+| ---- | ------------------------------------------- |
+| 1    | Petrichor, Bay Leaf                         |
+| 2    | Bergamot & Clove Bud, Samet Island, Galanga |
+| 3    | Sweet Sedge                                 |
+| 4    | Agarwood & Benzoin                          |
+
+### Matcha
+
+My matcha year started on January 1, when I got 30 g of matcha powder from MTCH's New Year lucky draw. On February 8, I bought everything I needed to brew it, and the first cup I made was a cold whisk latte with that powder.
+
+#### My ranking
+
+This is my ranking of the matcha I tried this year, with the brand first. A matcha indented under another is close to it.
+
+1. **MTCH Narino (Horii Shichimeien):** my favourite. <Highlight animate={false}>High umami and sweet, complex but balanced</Highlight>, with a light roasted aroma. <Highlight animate={false}>It tastes like green bell pepper and fresh bean sprouts with sesame oil</Highlight>, which is my nickname for it. It is expensive, but worth it for a special occasion when I want a really good bowl.
+2. **MTCH Zairai:** mildly sour and fresh, <Highlight animate={false}>like green apple or apple peel</Highlight>, with a light astringency. It is like Nanatsumori with the freshness turned all the way up. I had never had a sour matcha before, and it is the first one that made me want a second pouch.
+   - **MTCH Nanatsumori, MTCH Tsuyuhikari:** similar to Zairai, but less distinct.
+3. **Honcha Uji Okumidori:** mellow and balanced, with nothing that stands out. When I brewed it at home it had a slight, friendly nuttiness, and the taste did not drop even after the bowl sat for hours. It is like Asatsuyu, but mellower and rounder. A good place to start if you do not want to be startled.
+   - **MTCH Gokasho Samidori:** very soft and mellow. Darker than Nanatsumori: Nanatsumori feels like day, and Samidori like night.
+   - **MTCH Asatsuyu, MTCH Asatsuyu Baisen:** nutty, refined and mellow.
+
+#### Other MTCH matcha
+
+- **OYT and Arashi:** nutty. They are the signature matcha of the shop.
+- **Yama Kaze:** the nuttiest and most roasted matcha I have had, with a slightly bitter finish. As a latte with 0% sweetness, it was like grinding nuts fine and whisking them into matcha, which was too strong for me. Served clear, or in gelato, it was just right.
+- **Kyoken 283:** spice and root-vegetable notes.
+
+#### Matcha from other shops
+
+- **One to ten, Bara:** it tastes like salmon belly.
+- **Oneday, Uji Hikari:** a pandan aroma.
+- **Komu:** marine and salty like the sea, and intense.
+
+{/* TODO: February 8: you wrote 2027, which is in the future. I assumed 2026, check it. Say what you learned from the first cup. */}
+
+<Gallery
+  title=""
+  images={[
+    {
+      path: matchaPouch,
+      description:
+        'The pouch of MTCH matcha from the lucky draw: "May the aged leaves crushed make the cloud dance".',
+    },
+    {
+      path: matchaBowl,
+      description:
+        'A bowl of matcha with a small sweet, a glass of water and a window of green trees.',
+    },
+    {
+      path: matchaTree,
+      description:
+        'A Christmas tree at the bottom of the stairs, on a matcha trip.',
+    },
+  ]}
+/>
+
+{/* TODO: name the cafes and the matcha in these photos, and say which matcha is in the bowl. The tree caption is a guess: check it. */}
+
+### Some of my New Year resolutions
+
+- **Buy a domain and finish this digital garden.** I had wanted to do this for a long time, and this year I did it with the help of a coding agent.
+
+- **Exercise, to reduce the fatty liver that I found in December 2025.**
+  - **Morning workout:** 15 to 20 minutes every morning, not too hard.
+  - **Diet:** at first I limited carbs and ate no carbs at dinner, which brought the fatty liver down to grade 1. After that I kept limiting carbs and eating carefully all year.
+  - **Table tennis:** every Saturday for 1 to 2 hours, from January to April. After that I got busy and did not go back.
+  - **Result:** my fatty liver went from grade 3 (December 2025) to grade 1 (January 2026) and grade 0 (July 2026).
+  - **Side benefit:** exercise seems to lower the chance of injuries like tennis elbow, trigger finger and wrist tendinitis, which matters more when you are a developer.
+- **Improve my coffee and tea tasting skill.** I have not taken a tea tasting course yet, but I enjoyed trying new matcha, as in the [Matcha](#matcha) section above.
+
+{/* TODO: the domain and garden bullet says you finished it: check that. Say which domain, and what the agent did best. Was the January to April routine easy to keep, and will you go back to table tennis in 2027? Did you try a coffee or tea tasting course? */}
