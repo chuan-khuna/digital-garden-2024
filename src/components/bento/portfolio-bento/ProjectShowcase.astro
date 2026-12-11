@@ -4,7 +4,8 @@ import { Image } from 'astro:assets'
 import { getCollection } from 'astro:content'
 
 interface Props {
-  // true: every project (the /projects page); false: featured ones only (home)
+  // true: every project (the /projects page); false: featured ones only (home).
+  // With all, the page passes its header (PageHeader) in the default slot.
   all?: boolean
 }
 const { all = false } = Astro.props
@@ -32,7 +33,7 @@ const CardTitle = all ? 'h2' : 'h3'
 <section class="m-auto w-full max-w-6xl px-2 pb-8 sm:px-4 md:px-6">
   {
     all ? (
-      <h1 class="mb-3 text-2xl font-semibold">Projects</h1>
+      <slot />
     ) : (
       <div class="mb-3 flex items-baseline justify-between">
         <h2 class="m-0 text-xl font-semibold">Projects</h2>

@@ -4,6 +4,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro'
 import { getCollection } from 'astro:content'
 // import PostCard from '@/components/post/PostCard.astro'
 import PostMasonry from '@/components/post/PostMasonry.astro'
+import PageHeader from '@/components/PageHeader.astro'
 
 const collectionsInThisPage = ['posts', 'notes'] as const
 
@@ -35,13 +36,13 @@ const allArticleSortedByDate = allArticles.sort((a, b) => {
 
 const meta = {
   title: 'Garden',
-  description: 'A collection of my digital garden notes and thoughts',
+  description: 'Notes and thoughts from my digital garden, newest first.',
 }
 ---
 
 <BaseLayout title={meta.title} description={meta.description}>
   <div class="m-auto w-full max-w-6xl px-2 pb-8 pt-4 sm:px-4 md:px-6 md:pt-6">
-    <h1 class="mb-3 text-2xl font-semibold">Garden</h1>
+    <PageHeader title={meta.title} />
     <PostMasonry articles={allArticleSortedByDate} maxColumns={3} />
   </div>
 </BaseLayout>

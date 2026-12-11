@@ -83,13 +83,11 @@ const sep = 'text-foreground/35 hidden sm:inline'
             aria-describedby="llm-assisted-note"
           >
             <AISparkleIcon />
-            <span class="decoration-dotted underline-offset-4 group-hover:underline group-focus:underline">
-              {llm.label}
-            </span>
+            <span>{llm.label}</span>
             <span
               id="llm-assisted-note"
               role="tooltip"
-              class="bg-popover text-popover-foreground border-border pointer-events-none invisible absolute left-0 top-full z-10 mt-2 w-80 max-w-[85vw] translate-y-1 rounded-[5px] border p-4 text-[13px] leading-relaxed opacity-0 shadow-lg transition-[opacity,transform,visibility] delay-100 duration-150 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus:visible group-focus:translate-y-0 group-focus:opacity-100 motion-reduce:transition-none"
+              class="bg-popover text-popover-foreground border-border ease-out-strong pointer-events-none invisible absolute left-0 top-full z-10 mt-2 w-80 max-w-[85vw] origin-[1.5rem_0] translate-y-1 scale-[0.97] rounded-[5px] border p-4 text-[13px] leading-relaxed opacity-0 shadow-lg transition-[opacity,translate,scale,visibility] duration-100 group-hover:visible group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 group-hover:delay-100 group-hover:duration-150 group-focus:visible group-focus:translate-y-0 group-focus:scale-100 group-focus:opacity-100 group-focus:duration-150 motion-reduce:translate-y-0 motion-reduce:scale-100"
             >
               <span
                 class="bg-popover border-border absolute -top-1 left-5 size-2 rotate-45 border-l border-t"

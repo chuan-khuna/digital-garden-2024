@@ -48,6 +48,9 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
 
+  /* Strong ease-out for UI entering or leaving (tooltips, popovers) */
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+
   --animate-accordion-up: accordion-up 0.2s ease-out;
 
   @keyframes accordion-down {
