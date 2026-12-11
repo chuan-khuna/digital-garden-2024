@@ -64,21 +64,19 @@ const { frontmatter } = Astro.props
             <span
               id="llm-assisted-note"
               role="tooltip"
-              class="bg-popover text-popover-foreground border-border pointer-events-none invisible absolute left-0 top-full z-10 mt-2 w-80 max-w-[85vw] translate-y-1 rounded-[5px] border p-3 text-xs leading-relaxed opacity-0 shadow-lg transition-[opacity,transform,visibility] delay-100 duration-150 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus:visible group-focus:translate-y-0 group-focus:opacity-100 motion-reduce:transition-none"
+              class="bg-popover text-popover-foreground border-border pointer-events-none invisible absolute left-0 top-full z-10 mt-2 w-80 max-w-[85vw] translate-y-1 rounded-[5px] border p-4 text-[13px] leading-relaxed opacity-0 shadow-lg transition-[opacity,transform,visibility] delay-100 duration-150 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus:visible group-focus:translate-y-0 group-focus:opacity-100 motion-reduce:transition-none"
             >
               <span
                 class="bg-popover border-border absolute -top-1 left-5 size-2 rotate-45 border-l border-t"
                 aria-hidden="true"
               />
-              <span class="text-foreground mb-1 block font-semibold">
+              <span class="text-foreground mb-2 block text-sm font-semibold">
                 AI-assisted, not AI-generated
               </span>
               <span class="text-cactus-text-secondary block">
                 The ideas, experiences and opinions are mine. I use an LLM to
-                help <strong class="text-foreground">rephrase</strong>,
-                <strong class="text-foreground">paraphrase</strong> and
-                <strong class="text-foreground">summarise</strong> my own notes,
-                then I review and edit the result.
+                rephrase, paraphrase and summarise my own notes, then I review
+                and edit the result.
               </span>
             </span>
           </span>
