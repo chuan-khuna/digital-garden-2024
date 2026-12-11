@@ -64,9 +64,9 @@ My Mac is a MacBook Pro with an M1 Pro and 32 GB of memory, and I run the macOS 
 - **First suspects:** the macOS beta itself, and Karabiner and Logi Options, the apps that sit between the mouse and the system. I tried Open Logi in place of Logi Options.
 - **Likely cause:** Foxit Reader.
 
-References: [r/MacOS](https://www.reddit.com/r/MacOS/comments/1uxwa1p/os_become_laggy_for_no_reason/), [r/macbook](https://www.reddit.com/r/macbook/comments/1wgkw27/anyone_else_facing_issues_with_macos_27/), [Karabiner-Elements PR #4505](https://github.com/pqrs-org/Karabiner-Elements/pull/4505), [Electron issue #48311](https://github.com/electron/electron/issues/48311).
+Claude Code first read the macOS diagnostic reports. A hang report showed Logi Options+ holding one input event for 1.6 seconds, but the lag stayed after I replaced it with Open Logi. Live checks then found three system daemons, `ecosystemd`, `ecosystemanalyticsd` and `trustd`, busy with work for new processes. The likely source was Foxit's update service, which started at every boot and spawned about four login shells a second. After I uninstalled Foxit and restarted the Mac, the daemons went quiet and the stutter was gone. The full investigation is in [What made my Mac's Dock lag](/posts/mac-dock-lag).
 
-{/* TODO: how Claude Code found it (what it checked), and whether the stutter is gone now. */}
+References: [r/MacOS](https://www.reddit.com/r/MacOS/comments/1uxwa1p/os_become_laggy_for_no_reason/), [r/macbook](https://www.reddit.com/r/macbook/comments/1wgkw27/anyone_else_facing_issues_with_macos_27/), [Karabiner-Elements PR #4505](https://github.com/pqrs-org/Karabiner-Elements/pull/4505), [Electron issue #48311](https://github.com/electron/electron/issues/48311).
 
 ### Friction: the LLM wiki I could not finish
 

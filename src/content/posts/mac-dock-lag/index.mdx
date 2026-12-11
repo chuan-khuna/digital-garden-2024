@@ -1,0 +1,174 @@
+---
+title: "What Made My Mac's Dock Lag"
+description: "How Claude Code traced the Dock and window-drag lag on my MacBook Pro to Foxit PDF Reader's update service, which started about four login shells a second and kept three macOS daemons busy."
+date: '2026-12-11'
+tags: ['macos', 'debugging', 'claude-code']
+stage: 'seedling'
+llmAssisted: true
+---
+
+import Mermaid from '@/components/Mermaid.astro'
+
+The Dock on my MacBook Pro lagged, and dragging a window stuttered. The most likely cause was the update service of Foxit PDF Reader. It started about four login shells a second, and three macOS daemons, `ecosystemd`, `ecosystemanalyticsd` and `trustd`, did work for each new process. While they were busy, the Dock lagged. After the first restart without Foxit, the daemons were quiet and the lag was gone.
+
+The cause is likely, not proven: no test put Foxit back. Claude Code did the investigation over three sessions, from 4 to 9 December 2026, and this post records what it checked. The short version is in [2026 Wrapped](/posts/2026-wrapped#claude-code-fixed-my-mac-stutter).
+
+## The symptom
+
+- When the mouse reaches the bottom edge, the auto-hidden Dock pops up late.
+- When the mouse slides along the Dock icons, the magnification lags behind it.
+- Dragging a window stutters.
+- At the Dock, the cursor itself moves after the real mouse has moved.
+
+The machine is a 14-inch MacBook Pro (M1 Pro, 32 GB of memory) on the macOS 27.3 beta, with an external 2560 × 1440 display at 60 Hz and a Logitech MX Master 4 mouse on Bluetooth.
+
+## How the cause was found
+
+### 4 December: the diagnostic reports
+
+The first session ran no commands. It read the reports that macOS writes to `/Library/Logs/DiagnosticReports/`:
+
+- **A hang report blamed Logi Options+.** A `.spin` report titled "Slow response to HID event" traces one key event through each stage of delivery. `logioptionsplus_agent` held the event for 1.6 seconds. The agent used only 0.3 s of CPU in that time, so it was waiting, not computing.
+- **`ecosystemd` used 70 % CPU for two minutes**, about 11 minutes after boot. Its `cpu_resource.diag` report says it did the work on behalf of `ecosystemanalyticsd`, for short-lived processes that had already exited.
+- **The `skylight_hitch` reports named a different app each time**: Zed, `loginwindow`, Ardia and Helium. No single app explains them, which points to a cause shared across the system.
+- **Memory was fine**: 15–20 % memory pressure and about 25 GB available.
+
+Logi Options+ became the main suspect. It has an active event tap: it holds each input event until it answers, and the Dock's pop-up and magnification run on the mouse events that wait behind it.
+
+### 8 December: not Logi Options+
+
+I replaced Logi Options+ with OpenLogi. The lag stayed.
+
+### 9 December: the process loop
+
+The second session ran read-only commands on the machine. After 21 hours of uptime, the 1-minute load average was 9.46 on 10 cores. The top CPU users were `ecosystemd` (45 %), `ecosystemanalyticsd` (35 %), `trustd` (24 %), `opendirectoryd` and `launchd`. That is work that follows new processes, not work of their own.
+
+A sample of new processes found the source. About half of them had `FoxitPDFReaderUpdateService` as their parent, about four a second, and each one was the same command:
+
+```sh
+/usr/bin/su - <user> -c echo ${HOME}
+```
+
+`su -` starts a login shell, which runs the login files and starts more processes.
+
+| Item        | Value                                                                                      |
+| ----------- | ------------------------------------------------------------------------------------------ |
+| launchd job | `/Library/LaunchDaemons/com.foxit.PDFReaderUpdateService.plist`, `RunAtLoad`, runs as root |
+| Binary      | Intel (x86_64) only, so it runs under Rosetta 2                                            |
+| Installed   | 2021, with Foxit PDF Reader 11                                                             |
+
+Why the service looped is unknown. It had been installed since 2021, so the loop may be new behaviour on the macOS 27 beta. That is a guess.
+
+### 9 December: the lag came back without Foxit
+
+Claude Code uninstalled Foxit. It also quit a Screenshot overlay (`screencaptureui`) that had covered the main display for 3.5 hours, and quit OpenLogi, the only process with an active event tap. I filmed the Dock twice with a phone, and Claude Code measured the daemons a few minutes after each video:
+
+| Video | Dock    | `ecosystemd` | `ecosystemanalyticsd` | `trustd`  | WindowServer |
+| ----- | ------- | ------------ | --------------------- | --------- | ------------ |
+| 14:23 | Smooth  | 9 %          | below 8 %             | below 8 % | 28–145 %     |
+| 14:32 | Lagging | 45–47 %      | 43–48 %               | 18 %      | 13–15 %      |
+
+At 14:32 none of the suspects was running, but the daemons were busy again, with no new processes behind them. The lag followed their load. WindowServer did not: it was busier while the Dock was smooth.
+
+The daemons could not be restarted:
+
+- `killall` as root: both kept their PIDs. Their launchd plists set `EnableTransactions`, which lets a daemon put off its exit.
+- `launchctl kill SIGKILL` as root: refused with "Not privileged to signal service", most likely by System Integrity Protection.
+
+### 9 December: the restart
+
+At 14:43 I restarted the Mac. It was the first boot without Foxit's service. Forty-three minutes later:
+
+| Measure               | 14:34–14:38, lagging | 15:26, after the restart        |
+| --------------------- | -------------------- | ------------------------------- |
+| `ecosystemd`          | 45–47 %              | 0.0 %, 0.96 s of CPU since boot |
+| `ecosystemanalyticsd` | 43–48 %              | 0.0 %                           |
+| `trustd`              | 18 %                 | 0.0 %                           |
+| 1-minute load average | 9.46 (at 14:14)      | 2.08                            |
+
+The lag was gone. OpenLogi, with its active event tap, and Karabiner-Elements ran again after the restart, and the lag stayed gone, so both are ruled out.
+
+## Why Foxit
+
+<Mermaid
+  title="The most likely cause of the lag"
+  code={`flowchart LR
+  foxit["Foxit update service<br/>root, Rosetta 2, RunAtLoad"] -- "about 4 a second" --> su["su login shells"]
+  su --> daemons["ecosystemd<br/>ecosystemanalyticsd<br/>trustd"]
+  daemons -- "35–70 % CPU" --> lag["Dock and<br/>window-drag lag"]
+  class lag accent`}
+/>
+
+- Restarts on 4 and 8 December, with Foxit installed, did not clear the lag. The first restart without Foxit did.
+- The same restart brought back OpenLogi's active event tap and Karabiner, and the lag stayed gone.
+- A service that starts at every boot fits the 4 December finding that a restart does not clear the `ecosystemd` load.
+
+## Every hypothesis
+
+| Hypothesis                                            | Verdict                         | Evidence                                                                               |
+| ----------------------------------------------------- | ------------------------------- | -------------------------------------------------------------------------------------- |
+| Foxit's update service starts login shells in a loop  | Most likely root cause          | About four a second; the first restart without it cleared the lag                      |
+| `ecosystemd`, `ecosystemanalyticsd` and `trustd` load | Most likely the path to the lag | About 9 % while the Dock was smooth, about 46 % while it lagged, 0 % after the restart |
+| Logi Options+ event tap                               | Not the cause after 8 December  | Held one event for 1.6 s on 4 December, but the lag stayed after its removal           |
+| OpenLogi event tap                                    | Ruled out                       | Its active tap runs again, without lag                                                 |
+| Karabiner-Elements event-tap leak                     | Ruled out                       | 11 event taps system-wide; an affected user measured 987                               |
+| Screenshot overlay (`screencaptureui`)                | Ruled out                       | It started after the lag began, and the lag returned without it                        |
+| WindowServer load                                     | Not the cause                   | Busier while the Dock was smooth than while it lagged                                  |
+| Electron `_cornerMask` bug                            | Unlikely                        | The Electron apps on unfixed versions were not running during the lag                  |
+| Memory pressure                                       | Ruled out                       | 15–20 % pressure and no swapping                                                       |
+
+## What is not proven
+
+- No test put Foxit back to make the lag return. The restart also reset WindowServer, Bluetooth and the Dock. The two earlier restarts that did not clear the lag argue against a fault that any restart clears.
+- How the daemon load delays the Dock was not traced.
+- Why the daemons were busy again at 14:34 with no new processes is unknown. It may be a loop of their own, as in tracker issue #23, or a backlog left by the Foxit processes.
+- Why Foxit's service looped was not found.
+
+## If the lag comes back
+
+1. Check the CPU of `ecosystemd` and `ecosystemanalyticsd` in Activity Monitor, or run this command:
+
+   ```sh
+   top -l 2 -s 3 -stats command,cpu | grep ecosystem
+   ```
+
+2. Find the row for what you see:
+
+   | `ecosystemd`                       | Points to                                       | Then                                                                                              |
+   | ---------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+   | Busy, with new processes behind it | Another process that starts processes in a loop | Find the parent of the new processes                                                              |
+   | Busy, with no new processes        | The macOS 27 beta bug of tracker issue #23      | Restart, update the beta, and send a Feedback Assistant report with the `cpu_resource.diag` files |
+   | Quiet                              | Not `ecosystemd`                                | Quit the apps with an active event tap, then test again                                           |
+
+3. Count the event taps on the system. A count that climbs over an hour points to an event-tap leak, as in Karabiner issue #4542:
+
+   ```sh
+   swift -e 'import CoreGraphics; var n: UInt32 = 0; CGGetEventTapList(0, nil, &n); print("event taps:", n)'
+   ```
+
+4. In Console, open Diagnostic Reports and look for a new `skylight_hitch` or `.spin` report.
+
+## References
+
+These are community sources, not Apple documentation. What `ecosystemd` does is known only from them.
+
+### macOS 27 beta and `ecosystemd`
+
+- [macos27-beta-issues #23](https://github.com/jizhi0v0/macos27-beta-issues/issues/23): `ecosystemd` loops on certificate trust evaluation at 26–57 % CPU and pulls `trustd` along.
+- [The tracker's write-up and fix history](https://github.com/jizhi0v0/macos27-beta-issues/blob/main/issues/apple-ecosystemd-trust-retry-loop.md): the loop is recorded as fixed in 27.2 beta 4.
+- [The tracker's 27.3 beta 1 baseline](https://github.com/jizhi0v0/macos27-beta-issues/blob/main/baselines/27.3-beta1-26C5035r/README.md): the loop did not recur on build 26C5035r. My Mac ran a later 27.3 build.
+- [mtld3d #373](https://github.com/athei/mtld3d/issues/373): macOS 27 analyses every x86_64 image mapped under Rosetta 2, at a CPU cost per process. Foxit's service is an x86_64 binary.
+- [cmux #3076](https://github.com/manaflow-ai/cmux/issues/3076): an app's event volume drives the ecosystem daemons.
+- [EcosystemGuard](https://github.com/KeepUpWithJason/ecosystem-guard): a community watchdog for the ecosystem daemons.
+
+### Event taps and input lag
+
+- [Karabiner-Elements PR #4505](https://github.com/pqrs-org/Karabiner-Elements/pull/4505): the fix for event taps that were never invalidated.
+- [Karabiner-Elements issue #4542](https://github.com/pqrs-org/Karabiner-Elements/issues/4542): an affected user counted 987 event taps, then 10 after recovery.
+- [Karabiner-Elements issue #4584](https://github.com/pqrs-org/Karabiner-Elements/issues/4584): input freezes on 16.3.0.
+- [Electron issue #48311](https://github.com/electron/electron/issues/48311): system-wide lag on macOS 26 from Electron apps, fixed in Electron 36.9.2, 37.6.0, 38.2.0 and later.
+
+### Other people with the same symptom
+
+- [r/MacOS](https://www.reddit.com/r/MacOS/comments/1uxwa1p/os_become_laggy_for_no_reason/): macOS becomes laggy for no reason.
+- [r/macbook](https://www.reddit.com/r/macbook/comments/1wgkw27/anyone_else_facing_issues_with_macos_27/): issues with macOS 27.
