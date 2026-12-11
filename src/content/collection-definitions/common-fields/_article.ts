@@ -13,5 +13,7 @@ export const articleSchema = z.object({
   tags: z.array(z.string()).optional(),
   stage: evergreenStages,
   ogStyle: ogStyleChoices,
-  llmAssisted: z.boolean().optional().default(false),
+  // how much an LLM wrote: 'assist' (helped rephrase, paraphrase, summarise my own notes)
+  // or 'generate' (the LLM drafted it). Omit for no AI label.
+  llmAssistedLevel: z.enum(['assist', 'generate']).optional(),
 })

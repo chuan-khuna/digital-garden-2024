@@ -24,7 +24,7 @@ aliases: [string, ...] # optional — alternative names for backlink matching
 tags: [string, ...] # optional
 stage: seedling | budding | evergreen # optional
 ogStyle: default | default-dark | particle # optional, default: 'default'
-llmAssisted: boolean # optional, default: false
+llmAssistedLevel: assist | generate # optional — omit for no AI label
 ---
 ```
 
@@ -33,7 +33,7 @@ llmAssisted: boolean # optional, default: false
 - **`stage`** — Evergreen note maturity level. Use `seedling` for new drafts, `budding` for developing ideas, `evergreen` for polished notes.
 - **`aliases`** — Used by the bidirectional link system (`src/utils/bidirectional-link.ts`) to match `[[wiki-links]]` that reference this note by a different name.
 - **`ogStyle`** — Controls the OG image style. `default` is light, `default-dark` is dark, `particle` is animated particles.
-- **`llmAssisted`** — Flag to mark notes that were written with AI assistance.
+- **`llmAssistedLevel`** — Shows an AI label under the title. `assist`: an LLM helped rephrase, paraphrase and summarise my own notes ("Written with AI assistance"). `generate`: an LLM wrote the first draft ("Generated with AI"). Omit the field for no label. Replaces the old boolean `llmAssisted`.
 
 ---
 
@@ -49,7 +49,7 @@ tags: ['haskell', 'functional-programming', 'monads']
 stage: 'budding'
 aliases: ['monad', 'haskell-monad']
 ogStyle: 'default'
-llmAssisted: false
+llmAssistedLevel: 'assist'
 ---
 ```
 

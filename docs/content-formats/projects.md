@@ -62,7 +62,7 @@ aliases: [string, ...]
 tags: [string, ...] # on a project: the kind of work (website, tui, …), not the tech — that is `stack`
 stage: seedling | budding | evergreen
 ogStyle: default | default-dark | particle
-llmAssisted: boolean
+llmAssistedLevel: assist | generate # optional — omit for no AI label
 ---
 ```
 

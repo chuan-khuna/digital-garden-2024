@@ -2,6 +2,21 @@
 import AISparkleIcon from './AISparkleIcon.astro'
 
 const { frontmatter } = Astro.props
+
+const llmLevels = {
+  assist: {
+    label: 'Written with AI assistance',
+    title: 'AI-assisted, not AI-generated',
+    body: 'The ideas, experiences and opinions are mine. I use an LLM to rephrase, paraphrase and summarise my own notes, then I review and edit the result.',
+  },
+  generate: {
+    label: 'Generated with AI',
+    title: 'AI-generated, human-reviewed',
+    body: 'An LLM wrote the first draft from my notes and prompts. I review and edit the result, but the wording is not all mine.',
+  },
+} as const
+
+const llm = llmLevels[frontmatter.llmAssistedLevel as keyof typeof llmLevels]
 ---
 
 <header>
@@ -49,7 +64,7 @@ const { frontmatter } = Astro.props
       )
     }
     {
-      frontmatter.llmAssisted && (
+      llm && (
         <>
           <span class="hidden sm:inline">/</span>
           <span
@@ -59,7 +74,7 @@ const { frontmatter } = Astro.props
           >
             <AISparkleIcon />
             <span class="decoration-dotted underline-offset-4 group-hover:underline group-focus:underline">
-              Written with AI assistance
+              {llm.label}
             </span>
             <span
               id="llm-assisted-note"
@@ -71,13 +86,9 @@ const { frontmatter } = Astro.props
                 aria-hidden="true"
               />
               <span class="text-foreground mb-2 block text-sm font-semibold">
-                AI-assisted, not AI-generated
+                {llm.title}
               </span>
-              <span class="text-cactus-text-secondary block">
-                The ideas, experiences and opinions are mine. I use an LLM to
-                rephrase, paraphrase and summarise my own notes, then I review
-                and edit the result.
-              </span>
+              <span class="text-cactus-text-secondary block">{llm.body}</span>
             </span>
           </span>
         </>
