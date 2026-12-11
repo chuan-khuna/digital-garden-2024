@@ -24,26 +24,29 @@ const {
 
 <BaseLayout title={frontmatter.title} ogImage={ogImage}>
   <!-- content container -->
-  <!-- overflow-x-clip (not hidden) keeps the sidebar TOC sticky to the viewport -->
-  <div id="prose-container" class="overflow-x-clip">
+  <!-- overflow-x-clip (not hidden) keeps the sidebar TOC sticky to the viewport.
+       min-w-0: this div is a grid item of BaseLayout's main section, and a clip
+       (unlike hidden) leaves its min-width at auto, so one long code line would
+       widen the whole column past a phone screen. -->
+  <div id="prose-container" class="min-w-0 overflow-x-clip">
     <!-- xl: prose in the centre column, TOC in the right gutter -->
     <div
       class="xl:grid xl:grid-cols-[minmax(0,1fr)_minmax(0,80ch)_minmax(0,1fr)] xl:gap-10"
     >
-    <div class="hidden xl:block"></div>
-    <div
-      id="prose-content-wrapper"
-      class="prose-cactus prose mx-auto mt-12 w-full max-w-[80ch] prose-headings:font-semibold prose-headings:text-cactus-accent-2 prose-headings:before:absolute prose-headings:before:-ms-6 prose-headings:before:text-foreground prose-headings:before:opacity-25 prose-headings:before:content-['#'] prose-headings:hover:before:text-accent prose-headings:hover:before:opacity-80 prose-a:break-words prose-code:break-words prose-th:before:content-none"
-    >
-      <!-- Post metadata header -->
-      <PostMetadata frontmatter={frontmatter} />
-      <TableOfContents headings={headings} variant="inline" />
+      <div class="hidden xl:block"></div>
+      <div
+        id="prose-content-wrapper"
+        class="prose-cactus prose-headings:text-cactus-accent-2 prose-headings:before:text-foreground prose-headings:hover:before:text-accent prose mx-auto mt-12 w-full max-w-[80ch] prose-headings:font-semibold prose-headings:before:absolute prose-headings:before:-ms-6 prose-headings:before:opacity-25 prose-headings:before:content-['#'] prose-headings:hover:before:opacity-80 prose-a:break-words prose-code:break-words prose-th:before:content-none"
+      >
+        <!-- Post metadata header -->
+        <PostMetadata frontmatter={frontmatter} />
+        <TableOfContents headings={headings} variant="inline" />
 
-      <slot />
-    </div>
-    <aside class="hidden xl:block">
-      <TableOfContents headings={headings} variant="sidebar" />
-    </aside>
+        <slot />
+      </div>
+      <aside class="hidden xl:block">
+        <TableOfContents headings={headings} variant="sidebar" />
+      </aside>
     </div>
     <BackReferenceSection
       incomingReferences={incomingNotes}
@@ -82,7 +85,8 @@ const {
 
   /* Header: bold accent text over a solid rule, no dashed line */
   #prose-content-wrapper thead {
-    border-bottom: 1px solid color-mix(in oklch, var(--foreground) 35%, transparent);
+    border-bottom: 1px solid
+      color-mix(in oklch, var(--foreground) 35%, transparent);
   }
 
   #prose-content-wrapper th {
@@ -105,7 +109,8 @@ const {
   }
 
   #prose-content-wrapper tbody tr {
-    border-bottom: 1px solid color-mix(in oklch, var(--foreground) 12%, transparent);
+    border-bottom: 1px solid
+      color-mix(in oklch, var(--foreground) 12%, transparent);
   }
 
   #prose-content-wrapper tbody tr:last-child {
