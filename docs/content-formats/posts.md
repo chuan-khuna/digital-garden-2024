@@ -3,10 +3,10 @@
 Both collections (`posts` and `notes`) use the **same schema** (`articleSchema`).
 The only difference is where files live.
 
-| Collection | Source directory |
-|------------|-----------------|
-| `posts` | `src/content/posts/**/*.{md,mdx}` |
-| `notes` | `src/content/notes/**/*.{md,mdx}` |
+| Collection | Source directory                  |
+| ---------- | --------------------------------- |
+| `posts`    | `src/content/posts/**/*.{md,mdx}` |
+| `notes`    | `src/content/notes/**/*.{md,mdx}` |
 
 ---
 
@@ -16,15 +16,15 @@ Defined in: `src/content/collection-definitions/common-fields/_article.ts`
 
 ```yaml
 ---
-title: string                        # required
-description: string                  # optional
-date: string                         # optional — created date, format: YYYY-MM-DD (UK display: DD/MM/YYYY)
-updated: string                      # optional — last updated date, same format
-aliases: [string, ...]               # optional — alternative names for backlink matching
-tags: [string, ...]                  # optional
-stage: seedling | budding | evergreen  # optional
-ogStyle: default | default-dark | particle  # optional, default: 'default'
-llmAssisted: boolean                 # optional, default: false
+title: string # required
+description: string # optional
+date: string # optional — created date, format: YYYY-MM-DD (UK display: DD/MM/YYYY)
+updated: string # optional — last updated date, same format
+aliases: [string, ...] # optional — alternative names for backlink matching
+tags: [string, ...] # optional
+stage: seedling | budding | evergreen # optional
+ogStyle: default | default-dark | particle # optional, default: 'default'
+llmAssisted: boolean # optional, default: false
 ---
 ```
 
@@ -101,10 +101,45 @@ import Mermaid from '@/components/Mermaid.astro'
 
 ---
 
+## Photo galleries
+
+Show several photos together with the `Gallery` component (MDX only). It shows
+one large photo with its description as plain text under it, a `<` and a `>`
+button on each side, a `01 / 03` counter, and a strip of thumbnails below that
+works like pagination. Click a button or a thumbnail, or press the Left and
+Right arrow keys on a thumbnail, to change the photo. The strip scrolls to keep
+the shown photo in view, and it scrolls sideways when it is wider than the
+page. Click the large photo to see it full size in a modal; click outside the
+photo, press Esc or use the close button to go back. Put the image files next to the post, import each one, and pass them as
+`images`. Astro optimises imported images at build time.
+
+```mdx
+import Gallery from '@/components/Gallery.astro'
+import bowl from './matcha-bowl.jpg'
+import pouch from './matcha-pouch.jpg'
+
+<Gallery
+  title="Matcha"
+  images={[
+    { path: bowl, description: 'A bowl of matcha with a small sweet.' },
+    { path: pouch, description: 'A pouch of MTCH matcha.' },
+  ]}
+/>
+```
+
+`title` (optional) shows above the photo. Each item in `images` has `path` (an
+imported image, or a URL string) and `description` (the alt text, and the
+caption under the photo). The photo shows whole, up to 36rem tall. Without
+JavaScript the first photo shows.
+Resize phone photos first (about 1400 px wide) and strip their metadata, which
+can hold GPS coordinates.
+
+---
+
 ## Keyboard shortcuts
 
 Write a key combination with the `Kbd` component (MDX only). Each key renders
-as a `<kbd>` styled with the theme colours, joined by ` + `.
+as a `<kbd>` styled with the theme colours, joined by `+`.
 
 ```mdx
 import Kbd from '@/components/Kbd.astro'

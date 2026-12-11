@@ -1,0 +1,116 @@
+---
+title: '2026 Wrapped'
+description: 'My year in two parts: how my developer tools changed, from GitHub Copilot to Claude Code, and a year of perfume and matcha.'
+date: '2026-12-10'
+tags: []
+stage: 'seedling'
+llmAssisted: true
+---
+
+import Gallery from '@/components/Gallery.astro'
+import matchaBowl from './matcha-bowl-and-sweet.jpg'
+import matchaPouch from './matcha-mtch-pouch.jpg'
+import matchaTree from './matcha-cafe-christmas-tree.jpg'
+
+My 2026 in two parts: **developer**, the tools I write code with, and **life**, perfume and matcha.
+
+## Developer
+
+Four things from the developer side of my year: how I write code, Rust without knowing Rust, the tools I found useful, and a bug that Claude Code fixed. The rest of my toolbox is on [/uses](/uses).
+
+### How I write code
+
+- **All year: [Zed](https://zed.dev) is my main IDE.** The editor stayed the same while the way I write code changed.
+- **January to April: GitHub Copilot.** It worked as autocomplete: it suggested the next lines and functions, and I wrote the rest.
+- **May: [Claude Code](https://claude.com/claude-code) with [Matt Pocock's skills](https://github.com/mattpocock/skills).**
+  - Claude Code runs in the terminal and does the coding itself. A skill is a set of instructions the agent loads for one type of task.
+  - My loop is four steps: `/grill-with-docs`, `/to-spec`, `/to-tickets`, then implement.
+    1. `/grill-with-docs`: the agent interviews me about the plan against the project's docs.
+    2. `/to-spec`: it writes the result down as a spec, so the plan is a document in the repository.
+    3. `/to-tickets`: it splits the spec into tickets.
+    4. Implement: it builds the feature from the tickets.
+  - The documents are the point. The agent can read the spec and the tickets again at any time, so it can run one long session and finish a whole feature without losing the plan.
+- **November: [Herdr](https://herdr.dev) (gpui) and pstack.**
+  - **Herdr** is how I run several Claude sessions at once.
+  - **Zed** is still my main IDE, but now I use it to read code, not to write it. I plan to learn Neovim next.
+  - **pstack** goes on top of Matt Pocock's skills. I keep the grilling short and write the spec with Matt Pocock's skills, then pstack does the implementing.
+  - pstack's `/swarm` lets me try several ideas for the same task and compare them.
+
+### Rust without knowing Rust
+
+This year I built many projects with a coding agent. The most surprising result is Rust: I do not know the language, and I still built three Rust apps, all rewrites, all started in October and all with a [gpui](https://gpui.rs) interface (the UI framework behind Zed).
+
+- **[POS Rewrite](/projects/pos-rewrite):** the point-of-sale app for my family business, rewritten from Rails to a Rust desktop app.
+- **[Wordle](/projects/wordle):** I refactored my old Wordle code into an interactive article, and added a Rust app to play Wordle with a solver ([source on GitHub](https://github.com/chuan-khuna/wordle)).
+- **[The Bazaar Tracker](https://github.com/chuan-khuna/bazaar-tracker-gpui):** a Windows desktop tracker for [The Bazaar](https://playthebazaar.com/), rewritten with gpui. The tracker is early: Windows only, and only just tried against the real game.
+
+{/* TODO: how you checked work in a language you cannot read (tests, running it, the spec and tickets?), and what surprised you most. */}
+
+### Tools I found useful this year
+
+- **[mise](https://mise.jdx.dev).** I use it for two jobs:
+  - **Tool version control.** One `mise.toml` pins the versions of the tools a project needs.
+  - **Entry point of commands.** I run a project's tasks through mise.
+  - I still use `just` to wrap complex commands. For simple projects, I may drop `just` and use only mise.
+- **[Typst](https://typst.app)**, for my resume. The resume is JSON data typeset with Typst, set up with mise. I wrote it up in [From Ctrl + P to Typst](/posts/typst-resume).
+
+{/* TODO: how you use mise tasks day to day, and the one project where you will try mise without just. */}
+
+### Claude Code fixed my Mac stutter
+
+My Mac is a MacBook Pro with an M1 Pro and 32 GB of memory, and I run the macOS beta channel. On macOS 26 and 27 my Mac stuttered when I opened Mission Control or the Dock. The mouse pointer was the clearest sign: when I dragged it, the cursor effect on screen lagged and then flowed in late.
+
+- **First suspects:** the macOS beta itself, and Karabiner and Logi Options, the apps that sit between the mouse and the system. I tried Open Logi in place of Logi Options.
+- **Likely cause:** Foxit Reader.
+
+References: [r/MacOS](https://www.reddit.com/r/MacOS/comments/1uxwa1p/os_become_laggy_for_no_reason/), [r/macbook](https://www.reddit.com/r/macbook/comments/1wgkw27/anyone_else_facing_issues_with_macos_27/), [Karabiner-Elements PR #4505](https://github.com/pqrs-org/Karabiner-Elements/pull/4505), [Electron issue #48311](https://github.com/electron/electron/issues/48311).
+
+{/* TODO: how Claude Code found it (what it checked), and whether the stutter is gone now. */}
+
+## Life
+
+**Perfume.** I tried a lot of perfumes from Butterfly Thai Perfume, a perfume brand from Thailand. This is my ranking, and perfumes on the same row are tied.
+
+| Rank | Perfume                                     |
+| ---- | ------------------------------------------- |
+| 1    | Petrichor, Bay Leaf                         |
+| 2    | Bergamot & Clove Bud, Samet Island, Galanga |
+| 3    | Sweet Sedge                                 |
+| 4    | Agarwood & Benzoin                          |
+
+### Matcha
+
+- **January 1:** I got 30 g of matcha powder from MTCH, a prize from their New Year lucky draw.
+- **February 8:** I bought all the tools for brewing matcha. My first cup was a cold whisk latte, made with the free powder from MTCH.
+
+{/* TODO: February 8: you wrote 2027, which is in the future. I assumed 2026, check it. Say which tools you bought, and what you learned from the first cup. */}
+
+<Gallery
+  title=""
+  images={[
+    {
+      path: matchaPouch,
+      description:
+        'The pouch of MTCH matcha from the lucky draw: "May the aged leaves crushed make the cloud dance".',
+    },
+    {
+      path: matchaBowl,
+      description:
+        'A bowl of matcha with a small sweet, a glass of water and a window of green trees.',
+    },
+    {
+      path: matchaTree,
+      description:
+        'A Christmas tree at the bottom of the stairs, on a matcha trip.',
+    },
+  ]}
+/>
+
+{/* TODO: name the cafes and the matcha in these photos, and say which one was your favourite. The tree caption is a guess: check it. */}
+
+## Wrapping up
+
+- **Developer:** my tools changed twice, first an agent in the terminal, then a workflow for several sessions with pstack. I built three Rust apps without knowing Rust. The tools I found most useful are mise and Typst, and Claude Code fixed a stutter that I could not trace myself.
+- **Life:** a perfume ranking and a year of matcha.
+
+{/* TODO: resolutions for 2027? */}
