@@ -17,7 +17,7 @@ My 2026 in two parts: **developer**, the tools I write code with, and **life**, 
 
 ## Developer
 
-Five things from the developer side of my year: how I write code, Rust without knowing Rust, the tools I found useful, a bug that Claude Code fixed, and a friction I could not solve. The rest of my toolbox is on [/uses](/uses).
+Six things from the developer side of my year: how I write code, Rust without knowing Rust, the tools I found useful, a bug that Claude Code fixed, a friction I could not solve, and a confusion I still have. The rest of my toolbox is on [/uses](/uses).
 
 ### How I write code
 
@@ -70,16 +70,34 @@ References: [r/MacOS](https://www.reddit.com/r/MacOS/comments/1uxwa1p/os_become_
 
 ### Friction: the LLM wiki I could not finish
 
-This year I tried again to build a Zettelkasten system, an Obsidian vault.
-
-Many names point at nearly the same thing today: second brain, evergreen notes, Zettelkasten, LLM wiki, and the [home repo pattern](https://www.aihero.dev/the-home-repo-pattern). I will call it an "LLM wiki".
-
-I have tried versions of it since 2020, starting with a Notion second brain, then Roam Research and Obsidian, and agentic coding now gives it a new shape. I still have not made it work.
+This year I wanted to build an **[LLM wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)** (aka Zettelkasten, Obsidian vault, second brain, [evergreen notes](https://notes.andymatuschak.org/z5E5QawiXCMbtNtupvxeoEX), [home repo](https://www.aihero.dev/the-home-repo-pattern), etc.). Let's call it an "LLM wiki", for the age of AI. I have tried versions of it since 2020, starting with a Notion second brain, then Roam Research and Obsidian, and agentic coding now gives it a new shape. I still have not made it work.
 
 - **What I want:** a personal wiki kept apart from a work wiki. The work wiki records progress and decisions.
 - **What went wrong:** I split the wiki too finely. Personal, work and investment each wanted their own wiki, and the more I split, the more the structure got in my way.
 
 {/* TODO: what you will try next (one wiki with folders or tags? keep work out of it?), and what stopped you this time besides the split. */}
+
+### Confusion: chasing new technology in the AI world
+
+This one is confusion, and it comes from chasing. AI and its new tools develop faster than I can learn or try them, so I can never catch up, and the more I chase, the more confused I get.
+
+- **Agent skills and development workflow:** I started from _Plan → Implement_, then moved to Matt Pocock's _Grill → Spec → Implement_, then combined **Matt Pocock's skills** with **pstack**. I do not know what other methods will come in the future.
+- **Agent tools:** I started with Claude Code, and now there is a new kind of tool, the "bot" style of agent, such as Hermes, Claude Duet and OpenBot. I keep asking whether I should move to them too. I have not tried a bot agent running on a VPS yet.
+
+{/* TODO: how you decide what to adopt and what to ignore, and whether you have settled on anything. Check the names Hermes, Claude Duet and OpenBot. */}
+
+### Summary
+
+| Area                | What I used                                                                                                                              |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Editor              | [Zed](https://zed.dev)                                                                                                                   |
+| Terminal            | The default terminal, plus [Herdr](https://herdr.dev) (gpui)                                                                                    |
+| Coding agent        | [Claude Code](https://claude.com/claude-code)                                                                                            |
+| Agent skills/plugin | [Matt Pocock's skills](https://github.com/mattpocock/skills), pstack                                                                     |
+| Agent               | Hermes, OpenBot                                                                                                                          |
+| Most used language  | Python                                                                                                                                   |
+| Favourite language  | Still Haskell                                                                                                                            |
+| Frameworks and more | Built together with an agent: Astro, Next.js, Rust with [gpui](https://gpui.rs/), and Rust with [Rune](https://github.com/anomalyco/rune) |
 
 ## Life
 
@@ -159,10 +177,3 @@ This is my ranking of the matcha I tried this year, with the brand first. A matc
 - **Improve my coffee and tea tasting skill.** I have not taken a tea tasting course yet, but I enjoyed trying new matcha, as in the [Matcha](#matcha) section above.
 
 {/* TODO: the domain and garden bullet says you finished it: check that. Say which domain, and what the agent did best. Was the January to April routine easy to keep, and will you go back to table tennis in 2027? Did you try a coffee or tea tasting course? */}
-
-## Wrapping up
-
-- **Developer:** my tools changed twice, first an agent in the terminal, then a workflow for several sessions with pstack. I built three Rust apps without knowing Rust. The tools I found most useful are mise and Typst, and Claude Code fixed a stutter that I could not trace myself. The LLM wiki is still unfinished.
-- **Life:** a fatty liver that went from grade 3 to grade 0, a perfume ranking and a year of matcha.
-
-{/* TODO: resolutions for 2027? */}
