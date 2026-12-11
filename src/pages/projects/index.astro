@@ -2,16 +2,24 @@
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import { pageOgImage } from '@/lib/og-image'
 import ProjectShowcase from '@/components/bento/portfolio-bento/ProjectShowcase.astro'
+import PageHeader from '@/components/PageHeader.astro'
 
 const ogImageUrl = await pageOgImage('projects')
+
+const meta = {
+  title: 'Projects',
+  description: 'Things I have built: websites, terminal apps and desktop apps.',
+}
 ---
 
 <BaseLayout
-  title="Projects"
-  description="Things I have built"
+  title={meta.title}
+  description={meta.description}
   ogImage={ogImageUrl}
 >
   <div class="pt-4 md:pt-6">
-    <ProjectShowcase all />
+    <ProjectShowcase all>
+      <PageHeader title={meta.title} />
+    </ProjectShowcase>
   </div>
 </BaseLayout>

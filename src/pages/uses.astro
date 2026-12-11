@@ -1,8 +1,15 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import { pageOgImage } from '@/lib/og-image'
+import PageHeader from '@/components/PageHeader.astro'
 
 const ogImageUrl = await pageOgImage('uses')
+
+const meta = {
+  title: 'Uses',
+  description:
+    'The hardware, software and other things I use, from my desk PC to my table tennis rackets.',
+}
 
 // One card per group. A group lists entries; an entry has an optional label
 // (CPU, Keyboards, …) on the left and one or more items on the right. An item
@@ -154,12 +161,12 @@ const groups: Group[] = [
 ---
 
 <BaseLayout
-  title="Uses"
-  description="The hardware, software and other things I use, from my desk PC to my table tennis rackets."
+  title={meta.title}
+  description={meta.description}
   ogImage={ogImageUrl}
 >
   <div class="m-auto w-full max-w-6xl px-2 pb-8 pt-4 sm:px-4 md:px-6 md:pt-6">
-    <h1 class="mb-3 text-2xl font-semibold">Uses</h1>
+    <PageHeader title={meta.title} />
     <div class="columns-1 gap-3 md:columns-2 xl:columns-3">
       {
         groups.map((group) => {
