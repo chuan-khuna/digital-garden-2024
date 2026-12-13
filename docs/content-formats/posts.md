@@ -130,8 +130,15 @@ import pouch from './matcha-pouch.jpg'
 
 `title` (optional) shows above the photo. Each item in `images` has `path` (an
 imported image, or a URL string) and `description` (the alt text, and the
-caption under the photo). The photo shows whole, up to 36rem tall. Without
-JavaScript the first photo shows.
+caption under the photo). For a URL string, also give `width` and `height` (the
+photo's size in px); an imported image knows its own size. The photo shows
+whole, up to 36rem tall. Without JavaScript the first photo shows.
+Photos load lazily. While a photo loads, a tinted box the size of the photo
+holds its place, so the gallery does not shrink and the thumbnails do not jump;
+a URL photo without `width` and `height` gets no box. The photos next to the
+shown one start loading when the gallery comes near the screen, so the arrows
+usually show a photo that has already arrived. The modal opens with the photo
+already on the page and swaps in the full size file when it is ready.
 Resize phone photos first (about 1400 px wide) and strip their metadata, which
 can hold GPS coordinates.
 
