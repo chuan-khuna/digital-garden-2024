@@ -19,6 +19,7 @@ export const portfolio = {
   headLine: string,         // one-liner shown below the name in IntroCard
   shortIntros: string[],    // rotating intro lines (emoji + short phrase each)
   interests: string[],      // interest keywords shown in AboutMe card
+  now: string[],            // what I'm doing now, one line each — shown in NowCard
   skills: string[],         // skill keywords shown in AboutMe card
 }
 ```
@@ -34,6 +35,9 @@ Edit `headLine` (one-liner under the name) or `shortIntros` (rotating list) in `
 
 ### Add or remove a skill / interest
 Edit the `skills` or `interests` arrays in `portfolio.ts`.
+
+### Change what I'm doing now
+Edit the `now` array in `portfolio.ts` — each line becomes one paragraph in the Now card. This is separate from the resume's `now` Section ([`resume.md`](./resume.md)).
 
 ### Change the avatar
 Replace the image file in `public/` and update `avatarUrl` in `portfolio.ts` to the new filename.
@@ -55,6 +59,7 @@ Card components live in `src/components/bento/portfolio-bento/`. Each component 
 | `IntroCard.astro` | Avatar, name, headline, shortIntros |
 | `AboutMe.astro` | Interests + skills from `PORTFOLIO` |
 | `TimeZoneCard.astro` | Live clock — accepts optional `timezone` prop (defaults to visitor's local time) |
+| `NowCard.astro` | What I'm doing now — `now` lines from `PORTFOLIO`, one paragraph each |
 | `ProjectShowcase.astro` | Projects showcase below the grid (not a bento card) — one card per featured entry in the `projects` collection (opens its `/projects/<slug>` page), plus an "All projects" link; `<ProjectShowcase all />` lists every project (the `/projects` page) — see [`projects.md`](./projects.md) |
 | `LoremSm.astro` | Smaller placeholder card |
 

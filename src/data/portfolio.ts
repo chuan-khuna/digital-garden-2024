@@ -20,6 +20,8 @@ export const portfolio = {
     'Agent/Harness Engineering (tau, pydantic ai)',
     'LLM and RAG',
   ],
+  // what I'm doing now, one line each — the Now card
+  now: ['I am reading Designing Data-Intensive Applications (2nd edition)'],
   skills: [
     'Python',
     'Haskell',
