@@ -43,6 +43,7 @@ Each card declares its own column/row span via props on the `<Card>` wrapper.
 | `IntroCard.astro` | Name, tagline, intro text |
 | `AboutMe.astro` | Short bio |
 | `TimeZoneCard.astro` | Displays user's current timezone |
+| `NowCard.astro` | What I'm doing now (`portfolio.now`) |
 | `nowtime.tsx` | Live clock (React, `client:load`) |
 
 > **Note — React cards**

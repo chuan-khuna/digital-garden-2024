@@ -9,6 +9,7 @@ import { pageOgImage } from '@/lib/og-image'
 import IntroCard from '@/components/bento/portfolio-bento/IntroCard.astro'
 import AboutMe from '@/components/bento/portfolio-bento/AboutMe.astro'
 import TimeZoneCard from '@/components/bento/portfolio-bento/TimeZoneCard.astro'
+import NowCard from '@/components/bento/portfolio-bento/NowCard.astro'
 import ProjectShowcase from '@/components/bento/portfolio-bento/ProjectShowcase.astro'
 
 const ogImageUrl = await pageOgImage('index')
@@ -75,7 +76,7 @@ const ogImageUrl = await pageOgImage('index')
       <TimeZoneCard timezone={portfolio.timezone} />
     </Card>
 
-    <Card colSpan="lg:col-span-9 md:col-span-2" rowSpan="lg:row-span-2">
+    <Card colSpan="lg:col-span-6 md:col-span-2" rowSpan="lg:row-span-2">
       <div class="flex h-full flex-col justify-center gap-4">
         <blockquote class="m-0 border-l-2 pl-6 italic">
           "Data Visualisation is an act of communication with a mass audience."
@@ -88,6 +89,14 @@ const ogImageUrl = await pageOgImage('index')
           Learning, 2020, 6:41)
         </blockquote>
       </div>
+    </Card>
+
+    <Card
+      colSpan="lg:col-span-3 md:col-span-2"
+      rowSpan="lg:row-span-2"
+      title="Now"
+    >
+      <NowCard />
     </Card>
   </main>
 

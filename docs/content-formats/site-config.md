@@ -35,6 +35,7 @@ export const portfolio = {
   headLine: string,         // one-liner shown below the name
   shortIntros: string[],    // rotating intro lines shown in the bento
   interests: string[],      // interest keywords shown in the AboutMe card
+  now: string[],            // what I'm doing now, one line each — shown in the Now card
   skills: string[],         // skill keywords shown in the AboutMe card
 }
 ```
@@ -44,3 +45,4 @@ export const portfolio = {
 - **`timezone`** — Must be a valid IANA timezone string. Used by `src/components/bento/nowtime.tsx` (client-side React) to display the current local time.
 - **`avatarUrl`** — Should be the filename only (e.g. `'lucy.jpg'`), not a full path. The file must exist in the `public/` folder.
 - **`shortIntros`** — These cycle or display as a list in the intro bento card. Keep them short (one emoji + short phrase).
+- **`now`** — One paragraph per line in the homepage Now card. Separate from the resume's `now` Section (`src/content/resume/index/now.json`).
